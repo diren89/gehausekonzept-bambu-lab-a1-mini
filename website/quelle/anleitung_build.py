@@ -36,7 +36,7 @@ shutil.rmtree(D,ignore_errors=True); D.mkdir(parents=True)
 def packen(ziel,dateien):
     with zipfile.ZipFile(D/ziel,'w',zipfile.ZIP_DEFLATED) as z:
         for f in dateien: z.write(f,f.name)
-        z.writestr('LIESMICH.txt','Gehäuse für den Bambu Lab A1 mini\nhttps://diren89.github.io/gehausekonzept-bambu-lab-a1-mini/anleitung.html\n\nEntwurf vom Rechner: noch nicht gebaut, nicht zertifiziert. PETG ist brennbar.\nVor der Benutzung von einer Fachperson prüfen lassen, Rauchmelder aufhängen,\nnur unter Aufsicht drucken. Erst den eigenen Drucker nachmessen, dann bestellen.\n')
+        z.writestr('LIESMICH.txt','Gehäuse für den Bambu Lab A1 mini\nhttps://diren89.github.io/gehausekonzept-bambu-lab-a1-mini/anleitung.html\n\nEntwurf vom Rechner: noch nicht gebaut, nicht zertifiziert. PETG ist brennbar.\nVor der Benutzung von einer Fachperson prüfen lassen, Rauchmelder aufhängen,\nnur unter Aufsicht drucken. Erst den eigenen Drucker nachmessen, dann bestellen.\n\nLizenz: CC BY-SA 4.0, (c) 2026 diren89\nhttps://creativecommons.org/licenses/by-sa/4.0/deed.de\n')
 platten=sorted((R/'druckdateien/platten').glob('*.3mf')); stl=sorted((R/'druckdateien/stl').glob('*.stl'))
 assert {s.stem for s in stl}=={N[n][2] for n in druck},{s.stem for s in stl}^{N[n][2] for n in druck}
 for f in [*platten,*stl,R/'druckdateien/gehaeuse-a1-mini.step']: shutil.copy(f,D/f.name)

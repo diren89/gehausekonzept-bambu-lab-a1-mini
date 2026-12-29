@@ -44,6 +44,12 @@ Tests, bei laufendem Server auf Port 8124: `node website/pruefung/test.js`, Baua
 
 Jeder Push auf `main` veröffentlicht die Website über `.github/workflows/pages.yml`. Dafür muss unter Settings > Pages als Source einmalig „GitHub Actions“ gewählt sein.
 
+## Lizenz
+
+- **Modell, Druck- und Schnittdateien, Bauanleitung, Texte und Bilder:** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de), © 2026 diren89, Volltext in `LICENSE`. Nachbauen, ändern und verkaufen ist erlaubt. Nenne dabei „diren89“ mit Link auf dieses Repo, kennzeichne Änderungen und gib Bearbeitungen unter derselben Lizenz weiter.
+- **Code der Website** (HTML, CSS, JavaScript, Python in `website/`): MIT, Volltext in `website/LICENSE`.
+- Fremde Bestandteile behalten ihre eigene Lizenz.
+
 ## Fremde Bestandteile
 
 - [ODSV](https://github.com/diren89/odsv) Design-System, MIT, `website/web/odsv/LICENSE`
