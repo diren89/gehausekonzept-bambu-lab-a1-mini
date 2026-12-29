@@ -1,0 +1,20 @@
+partdown 3
+part "Scharnier an der Tür" {
+  material "PETG"
+  color "#1c1c1e"
+  made by print(walls: 8, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+
+  param hoehe = 50 mm in 40..80 mm "Höhe"
+  param dicke = 7 mm in 5..7 mm "Dicke des Blatts"
+  // Das Blatt liegt außen auf der Türscheibe. Zum Gelenk hin ist es schräg, damit die Tür weit aufgeht.
+  sketch blatt_plan on xy { blatt = polygon([[48.4 mm, 3 mm], [88 mm, 3 mm], [88 mm, 3 mm - dicke], [52 mm, 3 mm - dicke], [48.4 mm, -2.5 mm]]) }
+  blatt = extrude(blatt_plan, hoehe)
+  // Obere Hälfte des Gelenks.
+  sketch auge_plan on xy { auge = circle(d: 9 mm, center: [43 mm, 0]) + rect(8 mm, 5.5 mm, center: [46 mm, 0.25 mm]) }
+  auge = extrude(auge_plan, hoehe / 2 - 0.2 mm, from: hoehe / 2 + 0.2 mm)
+  bolzen = hole(auge.top, at: [43 mm, 0], d: 4.5 mm)
+  schrauben = hole(blatt.front, at: [[60 mm, hoehe / 2 - 15 mm], [60 mm, hoehe / 2 + 15 mm], [78 mm, hoehe / 2 - 15 mm], [78 mm, hoehe / 2 + 15 mm]], d: 3.4 mm)
+  frame print_bed = place(blatt.top, at: [0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

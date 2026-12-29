@@ -1,0 +1,46 @@
+partdown 3
+part "Leistenhalter" {
+  material "PETG"
+  color "#1c1c1e"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+
+  param leiste_b = 75 mm in 60..95 mm "Breite der Leiste"
+  param leiste_h = 50 mm in 40..60 mm "Höhe der Leiste"
+  param spiel = 1.5 mm in 0.5..3 mm "Spiel um die Leiste"
+  param wand = 4 mm in 3..6 mm "Wandstärke"
+  let innen = (leiste_b + spiel) / 2
+  let aussen = innen + wand
+  let grund = 6.5 mm
+  let boden = 12.5 mm
+  let oben = boden + leiste_h + spiel + wand
+  // Anschlag am Ende der Leiste, in der Mitte offen für das Kabel.
+  sketch anschlag_plan on xy {
+    platte = rect(2 * aussen, oben - grund, center: [0, (oben + grund) / 2], corner: 3 mm)
+    kabel = rect(leiste_b - 24 mm, oben, center: [0, boden + oben / 2])
+    anschlag = platte - kabel
+  }
+  anschlag = extrude(anschlag_plan, wand)
+  // Zwei Lippen halten die Leiste, wenn man am Stecker zieht.
+  sketch klaue_plan on xy {
+    huelle = rect(2 * aussen, oben - grund, center: [0, (oben + grund) / 2], corner: 3 mm)
+    raum = rect(2 * innen, leiste_h + spiel, center: [0, boden + (leiste_h + spiel) / 2])
+    mund = rect(2 * innen - 18 mm, 40 mm, center: [0, oben + 10 mm])
+    klaue = huelle - raum - mund
+  }
+  klaue = extrude(klaue_plan, 74 mm)
+  // Der Rücken reicht über den Eckpfosten bis zur freien Rückwand.
+  sketch ruecken_plan on yz { ruecken = polygon([[grund, 0], [boden, 0], [boden, 74 mm], [0, 74 mm], [0, 43 mm], [grund, 36.5 mm]]) }
+  ruecken = extrude(ruecken_plan, 2 * aussen - 6 mm, both: true)
+  // Zwei dicke Laschen mit Schrägen, damit sie ohne Stützen drucken.
+  sketch laschen_plan on xz { laschen = polygon([[aussen - 4 mm, 18 mm], [aussen, 18 mm], [aussen + 16 mm, 34 mm], [aussen + 16 mm, 74 mm], [aussen - 4 mm, 74 mm]], corner: [0, 0, 3 mm, 5 mm, 0]) + polygon([[4 mm - aussen, 18 mm], [-aussen, 18 mm], [-aussen - 16 mm, 34 mm], [-aussen - 16 mm, 74 mm], [4 mm - aussen, 74 mm]], corner: [0, 0, 3 mm, 5 mm, 0]) }
+  laschen = extrude(laschen_plan, boden, down: true)
+  // Platz für die Lippe des Eckpfostens.
+  sketch lippe_plan on yz { lippe = polygon([[-1 mm, -1 mm], [grund, -1 mm], [grund, 36.5 mm], [0, 43 mm], [-1 mm, 43 mm]]) }
+  lippe = cut(lippe_plan, depth: 2 * aussen + 60 mm, both: true)
+  // Schrauben M4 durch die Rückwand.
+  schraube_a = hole(laschen.back.near([aussen + 8 mm, boden, 50 mm]), at: [aussen + 8 mm, boden, 50 mm], d: 4.5 mm)
+  schraube_b = hole(laschen.back.near([-aussen - 8 mm, boden, 50 mm]), at: [-aussen - 8 mm, boden, 50 mm], d: 4.5 mm)
+  frame print_bed = place(anschlag.bottom, at: [0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,25 @@
+partdown 3
+part "Rückwand" {
+  material "Aluminium composite" (density: 1270 kg/m3)
+  color "#f6f5f1"
+  bought
+  designation "Alu-Verbundplatte weiß, schwer entflammbar (B1), {breite:mm} x {hoehe:mm} x {dicke:mm} mm, Bohrungen nach Zeichnung"
+  param breite = 451 mm in 200..900 mm "Breite"
+  param hoehe = 541 mm in 200..900 mm "Höhe"
+  param dicke = 3 mm in 2..4 mm "Dicke"
+  param luefter_z = 440.5 mm in 100..800 mm "Höhe der Lüftermitte"
+  param halter_x = 337.25 mm in 50..800 mm "Mitte der Leistenhalter"
+  param halter_z = 85.5 mm in 40..700 mm "Höhe der Leistenhalter"
+  param halter_dx = 174.5 mm in 60..400 mm "Lochabstand quer"
+  param halter_dz = 100.5 mm in 60..160 mm "Lochabstand hoch"
+  // Beim Kunststoffhändler fertig zugeschnitten bestellen.
+  sketch zuschnitt on xy { platte = rect(breite, hoehe, center: [breite / 2, hoehe / 2], corner: 2 mm) }
+  platte = extrude(zuschnitt, dicke)
+  // Durchlass zum Filterkasten.
+  durchlass = hole(platte.top, at: [breite / 2, luefter_z], d: 122 mm)
+  // Befestigung von Filterkasten und Schutzgitter.
+  schrauben = hole(platte.top, at: grid(center: [breite / 2, luefter_z], count: [2, 2], step: [120 mm, 147 mm]), d: 4.5 mm)
+  // Vier Schrauben für die Steckdosenleiste.
+  leiste = hole(platte.top, at: grid(center: [halter_x, halter_z], count: [2, 2], step: [halter_dx, halter_dz]), d: 4.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

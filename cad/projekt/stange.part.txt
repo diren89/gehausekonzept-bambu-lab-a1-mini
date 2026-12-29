@@ -1,0 +1,11 @@
+partdown 3
+part "Gewindestange M4" {
+  material "1018 steel"
+  color "#b9bec2"
+  bought
+  designation "Gewindestange DIN 976 M4 x {laenge:mm}"
+  param laenge = 493 mm in 5..1000 mm "Länge"
+  sketch plan on xy { stange = circle(d: 4 mm) }
+  stange = extrude(plan, laenge)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

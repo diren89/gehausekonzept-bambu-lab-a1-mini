@@ -1,0 +1,12 @@
+partdown 3
+part "Sicherungsmutter" {
+  material "1018 steel"
+  color "#b9bec2"
+  bought
+  designation "Selbstsichernde Mutter ISO 10511 M{nenn:mm}"
+  param nenn = 4 mm in 3..4 mm "Gewinde"
+  // Der Klemmring aus Nylon hält auch bei Bewegung und Vibration.
+  sketch plan on xy { mutter = ngon(6, across: nenn * 1.5 + 1 mm) - circle(d: nenn) }
+  mutter = extrude(plan, nenn + 1 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

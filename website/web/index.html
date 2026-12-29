@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Gehäuse für den A1 mini, Produktseite</title>
+<meta name="claude:search" content="Produktseite für ein selbst gedrucktes 3D-Drucker-Gehäuse mit Sichtfenstern, Absaugung und Hygrometer. Besucher scrollen durch das 3D-Modell, drehen, öffnen und zerlegen es und laden die Schnittdateien für fünf Platten als DXF und SVG. Dunkles und helles Glas-Design, bildschirmfüllende 3D-Kamerafahrt, die dem Scrollen folgt.">
+<link rel="stylesheet" href="odsv/tokens.css">
+<link rel="stylesheet" href="odsv/odsv.css">
+<link rel="stylesheet" href="seite.css">
+<script src="odsv/odsv.js"></script>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head>
+<body>
+<!--ODSV-SPRITE--><svg xmlns="http://www.w3.org/2000/svg" class="odsv-sprite" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="odsv-icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></symbol>
+<symbol id="odsv-icon-warning" viewBox="0 0 24 24"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.5v.01"/></symbol>
+<symbol id="odsv-icon-error" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></symbol>
+<symbol id="odsv-icon-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+<symbol id="odsv-icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="odsv-icon-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="odsv-icon-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="odsv-icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+<symbol id="odsv-icon-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z"/></symbol></svg><!--/ODSV-SPRITE-->
+<a class="odsv-skip" href="#inhalt">Zum Inhalt</a>
+
+<header class="odsv-topbar">
+  <div class="odsv-topbar__inner">
+    <a class="odsv-brand" href="#start"><span class="odsv-brand__name">Gehäuse A1 mini</span></a>
+    <nav aria-label="Hauptnavigation" class="odsv-topbar__nav" id="nav">
+      <ul class="odsv-nav">
+        <li><a class="odsv-nav__link" href="#einblick">Einblick</a></li>
+        <li><a class="odsv-nav__link" href="#ansicht">3D-Ansicht</a></li>
+        <li><a class="odsv-nav__link" href="#technik">Technik</a></li>
+        <li><a class="odsv-nav__link" href="#sicherheit">Sicherheit</a></li>
+        <li><a class="odsv-nav__link" href="#dateien">Schnittdateien</a></li>
+      </ul>
+    </nav>
+    <div class="odsv-topbar__actions">
+      <button type="button" class="odsv-icon-btn odsv-theme-toggle" data-odsv-theme-toggle aria-pressed="false" aria-label="Helles Theme aktivieren"><svg class="odsv-icon odsv-theme-toggle__sun" aria-hidden="true"><use href="#odsv-icon-sun"/></svg><svg class="odsv-icon odsv-theme-toggle__moon" aria-hidden="true"><use href="#odsv-icon-moon"/></svg></button>
+      <button aria-controls="nav" aria-expanded="false" aria-label="Menü" class="odsv-icon-btn odsv-topbar__toggle" data-odsv-nav-toggle type="button"><svg aria-hidden="true" class="odsv-icon"><use href="#odsv-icon-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="inhalt">
+
+<section class="hero" id="start" aria-labelledby="h-start">
+  <div class="hero-bild">
+    <div class="odsv-center hero-text">
+      <h1 class="gigant" id="h-start">Druck dir was Großes.</h1>
+      <p class="odsv-sub">Das Gehäuse für deinen A1&nbsp;mini. Zum Selberbauen.</p>
+      <div class="odsv-cluster odsv-cluster--center">
+        <a class="odsv-btn odsv-btn--primary" href="#ansicht">In 3D erleben</a>
+        <a class="odsv-btn odsv-btn--ghost" href="#dateien">Schnittdateien</a>
+      </div>
+    </div>
+    <div class="buehne" data-stage="hero" role="img" aria-label="3D-Ansicht: schwarzes Gehäuse mit klaren Scheiben, darin ein 3D-Drucker mit Filamentspule darüber">
+      <img class="poster" src="bild-start.webp" alt="" width="1600" height="900">
+    </div>
+  </div>
+</section>
+
+<section class="odsv-container manifest" aria-label="Die Idee">
+  <p class="manifest-text">Dein A1&nbsp;mini druckt den Rahmen, Stück für Stück. Klare Scheiben machen ihn zur Bühne. Luft, Filament und Strom bekommen ihren festen Platz. Und du baust etwas, das bleibt.</p>
+</section>
+
+<section class="film" id="einblick" aria-labelledby="h-einblick">
+  <h2 class="odsv-sr-only" id="h-einblick">Das Gehäuse im Detail</h2>
+  <div class="buehne film-bild" data-stage="tour" aria-hidden="true"></div>
+  <div class="film-text">
+    <article class="szene links" data-step="fenster"><div class="spruch"><h3 class="gigant">Großes Kino. Auf drei Seiten.</h3><p class="odsv-sub">Klares Polycarbonat, 3&nbsp;mm stark. Die Tür öffnet bis 110°.</p></div></article>
+    <article class="szene unten" data-step="hygro"><div class="spruch"><h3 class="gigant">Weiß, was in der Luft liegt.</h3><p class="odsv-sub">Feuchte und Temperatur, direkt über der Tür.</p></div></article>
+    <article class="szene rechts" data-step="spule"><div class="spruch"><h3 class="gigant">Hängt einfach ab.</h3><p class="odsv-sub">Die 1-kg-Spule sitzt unter dem Dach. Daneben bleibt Platz.</p></div></article>
+    <article class="szene links" data-step="abluft"><div class="spruch"><h3 class="gigant">Raus mit der Abluft.</h3><p class="odsv-sub">Ein 120-mm-Lüfter, zwei Aktivkohlematten, ein Schlauch nach draußen.</p></div></article>
+    <article class="szene rechts" data-step="strom"><div class="spruch"><h3 class="gigant">Ein Schalter für alles.</h3><p class="odsv-sub">Drei Dosen an der Rückwand. Drucker, Lüfter, und eine bleibt frei.</p></div></article>
+    <article class="szene oben" data-step="teile"><div class="spruch"><h3 class="gigant">118 Teile. Alle von dir gedruckt.</h3><p class="odsv-sub">Keines ist länger als 160&nbsp;mm. Jedes passt auf deinen A1&nbsp;mini.</p></div></article>
+  </div>
+</section>
+
+<section class="erleben" id="ansicht" aria-labelledby="h-ansicht">
+  <header class="odsv-container odsv-center kopf">
+    <h2 class="gross-titel" id="h-ansicht">Nimm es in die Hand.</h2>
+    <p class="odsv-sub">Dreh es, öffne es, zerleg es. Tippe auf ein Teil und lern es kennen.</p>
+  </header>
+    <div class="gross" data-stage="frei" tabindex="0" role="application" aria-label="Drehbares 3D-Modell. Pfeiltasten drehen, Plus und Minus zoomen.">
+      <img class="poster" src="bild-start.webp" alt="">
+      <p class="teil" id="teil" aria-live="polite" hidden></p>
+      <div class="odsv-stage__controls">
+        <button type="button" class="odsv-icon-btn" id="zoom-aus" aria-label="Verkleinern"><svg class="odsv-icon" aria-hidden="true"><use href="#odsv-icon-minus"/></svg></button>
+        <button type="button" class="odsv-icon-btn" id="zoom-ein" aria-label="Vergrößern"><svg class="odsv-icon" aria-hidden="true"><use href="#odsv-icon-plus"/></svg></button>
+      </div>
+    </div>
+    <div class="leiste">
+      <div class="odsv-segmented odsv-segmented--sm" id="modus" data-odsv-segmented data-odsv-lens role="radiogroup" aria-label="Zustand">
+        <button class="odsv-segmented__item" role="radio" type="button" aria-checked="true" data-value="zu">Zu</button>
+        <button class="odsv-segmented__item" role="radio" type="button" aria-checked="false" data-value="offen">Offen</button>
+        <button class="odsv-segmented__item" role="radio" type="button" aria-checked="false" data-value="zerlegt">Zerlegt</button>
+        <button class="odsv-segmented__item" role="radio" type="button" aria-checked="false" data-value="skelett">Skelett</button>
+      </div>
+      <div class="odsv-segmented odsv-segmented--sm" id="blick" data-odsv-segmented data-odsv-lens role="radiogroup" aria-label="Blickrichtung">
+        <button class="odsv-segmented__item" role="radio" type="button" aria-checked="true" data-value="schraeg">Schräg</button>
+        <button class="odsv-segmented__item" role="radio" type="button" aria-checked="false" data-value="vorn">Vorn</button>
+        <button class="odsv-segmented__item" role="radio" type="button" aria-checked="false" data-value="seite">Seite</button>
+        <button class="odsv-segmented__item" role="radio" type="button" aria-checked="false" data-value="hinten">Hinten</button>
+      </div>
+    </div>
+    <p class="odsv-small odsv-center odsv-container">Drucker, Steckdosenleiste und Lüfter sind vereinfacht dargestellt, die Anzeige des Hygrometers ist ein Beispiel.</p>
+</section>
+
+<section class="stoff" id="technik" aria-labelledby="h-technik">
+  <div class="odsv-container">
+    <header class="kopf">
+      <h2 class="gross-titel" id="h-technik">Aus gutem Stoff.</h2>
+      <p class="odsv-sub">Drei Materialien tragen das Gehäuse.</p>
+    </header>
+    <dl class="bedarf">
+      <div><dt>3,5&nbsp;kg</dt><dd><b>PETG in Schwarz.</b> Eine Sorte für alle 118 Druckteile. Mit Reserve reichen vier Spulen zu 1&nbsp;kg.</dd></div>
+      <div><dt>6</dt><dd><b>Platten nach Maß.</b> Drei klare Scheiben, Dach und Rückwand aus Alu-Verbund, dazu 5&nbsp;mm Aluminium als Boden.</dd></div>
+      <div><dt>12</dt><dd><b>Stangen aus Stahl.</b> M4-Gewinde in jeder Kante. Sie spannen deine Druckteile zu einem Rahmen zusammen.</dd></div>
+    </dl>
+    <h3 class="odsv-h3">Technische Daten</h3>
+    <dl class="odsv-facts odsv-facts--cols odsv-mt-8">
+      <div><dt>Außenmaß ohne Bodenplatte</dt><dd>500 × 590 × 590&nbsp;mm</dd></div>
+      <div><dt>Innenraum</dt><dd>ca. 452 × 542 × 596&nbsp;mm</dd></div>
+      <div><dt>Gewicht ohne Drucker</dt><dd>ca. 18&nbsp;kg, berechnet</dd></div>
+      <div><dt>Lüfter</dt><dd>120&nbsp;mm, 12&nbsp;V, regelbar</dd></div>
+      <div><dt>Filament</dt><dd>gedacht für PLA und PETG</dd></div>
+      <div><dt>Materialkosten</dt><dd>ca. 390–675&nbsp;€, geschätzt</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="odsv-section odsv-section--rule" id="sicherheit" aria-labelledby="h-sicherheit">
+  <div class="odsv-container odsv-container--text">
+    <header class="odsv-section-head">
+      <h2 class="gross-titel" id="h-sicherheit">Sicherheit geht vor.</h2>
+      <p class="odsv-sub">Das Gehäuse ist noch ein Entwurf, nicht gebaut und nicht zertifiziert. Lies das zuerst.</p>
+    </header>
+    <div class="odsv-stack">
+      <div class="odsv-callout odsv-callout--danger" role="note">
+        <p class="odsv-callout__head"><svg aria-hidden="true" class="odsv-icon"><use href="#odsv-icon-error"/></svg><span class="odsv-callout__label">Brandgefahr</span></p>
+        <p class="odsv-callout__title">Nur unter Aufsicht drucken</p>
+        <p class="odsv-callout__text">PETG ist brennbar, und das Gehäuse schaltet bei Überhitzung nicht selbst ab. Häng im Raum einen Rauchmelder auf. Lass bei PLA die Abluft laufen oder die Tür offen, und stell das Gehäuse nicht in die Sonne.</p>
+      </div>
+      <div class="odsv-callout odsv-callout--warning" role="note">
+        <p class="odsv-callout__head"><svg aria-hidden="true" class="odsv-icon"><use href="#odsv-icon-warning"/></svg><span class="odsv-callout__label">Tür und Kippen</span></p>
+        <p class="odsv-callout__title">Nicht auf die offene Tür stützen</p>
+        <p class="odsv-callout__text">Die Tür ist im Rechenmodell nur für 5&nbsp;kg am Griff geprüft. Ohne Drucker kippt das Gehäuse rechnerisch ab etwa 15&nbsp;kg am Griff der offenen Tür, mit Drucker ab etwa 21&nbsp;kg.</p>
+      </div>
+      <div class="odsv-callout odsv-callout--info" role="note">
+        <p class="odsv-callout__head"><svg aria-hidden="true" class="odsv-icon"><use href="#odsv-icon-info"/></svg><span class="odsv-callout__label">Beim Einkauf</span></p>
+        <p class="odsv-callout__title">Hier nicht sparen</p>
+        <p class="odsv-callout__text">Alu-Verbund nur schwer entflammbar mit Nachweis (FR, B-s1,d0). Netzteil mit CE-Zeichen und fertigem Stecker. Fingergitter auf beide Seiten des Lüfters. Bodenplatte entgraten lassen und das Netzkabel nie über eine scharfe Kante führen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="odsv-section odsv-section--rule" id="dateien" aria-labelledby="h-dateien">
+  <div class="odsv-container">
+    <header class="odsv-section-head odsv-section-head--center">
+      <h2 class="gross-titel" id="h-dateien">Deine Pläne. Maßstab 1:1.</h2>
+      <p class="odsv-sub">Fünf Zeichnungen für sechs Platten. Die Seitenscheibe brauchst du zweimal.</p>
+    </header>
+    <div class="odsv-callout odsv-callout--warning" role="note">
+      <p class="odsv-callout__head"><svg aria-hidden="true" class="odsv-icon"><use href="#odsv-icon-warning"/></svg><span class="odsv-callout__label">Vor dem Bestellen</span></p>
+      <p class="odsv-callout__title">Erst messen, dann schneiden lassen</p>
+      <p class="odsv-callout__text">Miss Drucker, Bettweg, Hygrometer und Steckdosenleiste nach, denn das Modell rechnet hier mit angenommenen Maßen. Lass den Entwurf vor der Benutzung von einer Fachperson prüfen.</p>
+    </div>
+    <div class="paket">
+      <button type="button" class="odsv-btn odsv-btn--primary" id="paket"><svg class="odsv-icon" aria-hidden="true"><use href="#odsv-icon-download"/></svg>Alle Dateien laden</button>
+      <p class="odsv-small" id="paket-text">ZIP mit fünf DXF-Dateien und den Zeichnungen als PDF</p>
+      <p class="odsv-small" id="meldung" role="status"></p>
+    </div>
+    <ul class="odsv-grid platten" role="list">
+      <li class="odsv-col-12 odsv-col-md-6 odsv-col-lg-4"><article class="odsv-card platte" data-datei="tuerscheibe_416x449_1x">
+        <svg class="plan" viewBox="-57 -216 530 665" data-w="416" data-h="449" role="img" aria-label="Zeichnung Türscheibe, 10 Löcher: 8 × 3,4 mm, 2 × 4,5 mm"><path d="M2.00 449.00L414.00 449.00L414.78 448.84L415.41 448.41L415.84 447.78L416.00 447.00L416.00 2.00L415.84 1.22L415.41 0.59L414.78 0.16L414.00 0.00L2.00 0.00L1.22 0.16L0.59 0.59L0.16 1.22L-0.00 2.00L0.00 447.00L0.16 447.78L0.59 448.41L1.22 448.84L2.00 449.00Z"/><circle cx="13.00" cy="424.00" r="1.70"/><circle cx="13.00" cy="394.00" r="1.70"/><circle cx="31.00" cy="424.00" r="1.70"/><circle cx="31.00" cy="394.00" r="1.70"/><circle cx="13.00" cy="81.00" r="1.70"/><circle cx="13.00" cy="51.00" r="1.70"/><circle cx="31.00" cy="81.00" r="1.70"/><circle cx="31.00" cy="51.00" r="1.70"/><circle cx="403.00" cy="230.00" r="2.25"/><circle cx="403.00" cy="138.00" r="2.25"/></svg>
+        <h3 class="odsv-card__title">Türscheibe, 1 Stück</h3>
+        <p class="odsv-card__text">416 × 449 × 3&nbsp;mm<br>Polycarbonat klar<br>10 Löcher: 8 × 3,4&nbsp;mm, 2 × 4,5&nbsp;mm</p>
+        <div class="odsv-cluster"><button type="button" class="odsv-btn odsv-btn--secondary odsv-btn--sm" data-svg aria-label="Türscheibe als SVG laden">SVG laden</button><button type="button" class="odsv-btn odsv-btn--ghost odsv-btn--sm" data-dxf aria-label="DXF-Text der Türscheibe kopieren">DXF kopieren</button></div>
+      </article></li>
+      <li class="odsv-col-12 odsv-col-md-6 odsv-col-lg-4"><article class="odsv-card platte" data-datei="seitenscheibe_541x541_2x">
+        <svg class="plan" viewBox="5.5 -124 530 665" data-w="541" data-h="541" role="img" aria-label="Zeichnung Seitenscheibe, Ohne Löcher"><path d="M2.00 541.00L539.00 541.00L539.78 540.84L540.41 540.41L540.84 539.78L541.00 539.00L541.00 2.00L540.84 1.22L540.41 0.59L539.78 0.16L539.00 0.00L2.00 0.00L1.22 0.16L0.59 0.59L0.16 1.22L-0.00 2.00L0.00 539.00L0.16 539.78L0.59 540.41L1.22 540.84L2.00 541.00Z"/></svg>
+        <h3 class="odsv-card__title">Seitenscheibe, 2 Stück</h3>
+        <p class="odsv-card__text">541 × 541 × 3&nbsp;mm<br>Polycarbonat klar<br>Ohne Löcher</p>
+        <div class="odsv-cluster"><button type="button" class="odsv-btn odsv-btn--secondary odsv-btn--sm" data-svg aria-label="Seitenscheibe als SVG laden">SVG laden</button><button type="button" class="odsv-btn odsv-btn--ghost odsv-btn--sm" data-dxf aria-label="DXF-Text der Seitenscheibe kopieren">DXF kopieren</button></div>
+      </article></li>
+      <li class="odsv-col-12 odsv-col-md-6 odsv-col-lg-4"><article class="odsv-card platte" data-datei="dachplatte_451x541_1x">
+        <svg class="plan" viewBox="-39.5 -124 530 665" data-w="451" data-h="541" role="img" aria-label="Zeichnung Dachplatte, 6 Löcher: 4,5 mm"><path d="M2.00 541.00L449.00 541.00L449.78 540.84L450.41 540.41L450.84 539.78L451.00 539.00L451.00 2.00L450.84 1.22L450.41 0.59L449.78 0.16L449.00 0.00L2.00 0.00L1.22 0.16L0.59 0.59L0.16 1.22L-0.00 2.00L0.00 539.00L0.16 539.78L0.59 540.41L1.22 540.84L2.00 541.00Z"/><circle cx="111.50" cy="315.50" r="2.25"/><circle cx="111.50" cy="275.50" r="2.25"/><circle cx="141.50" cy="315.50" r="2.25"/><circle cx="141.50" cy="275.50" r="2.25"/><circle cx="233.50" cy="368.50" r="2.25"/><circle cx="233.50" cy="412.50" r="2.25"/></svg>
+        <h3 class="odsv-card__title">Dachplatte, 1 Stück</h3>
+        <p class="odsv-card__text">451 × 541 × 3&nbsp;mm<br>Alu-Verbund weiß, FR<br>6 Löcher: 4,5&nbsp;mm</p>
+        <div class="odsv-cluster"><button type="button" class="odsv-btn odsv-btn--secondary odsv-btn--sm" data-svg aria-label="Dachplatte als SVG laden">SVG laden</button><button type="button" class="odsv-btn odsv-btn--ghost odsv-btn--sm" data-dxf aria-label="DXF-Text der Dachplatte kopieren">DXF kopieren</button></div>
+      </article></li>
+      <li class="odsv-col-12 odsv-col-md-6 odsv-col-lg-6"><article class="odsv-card platte" data-datei="rueckwand_451x541_1x">
+        <svg class="plan" viewBox="-39.5 -124 530 665" data-w="451" data-h="541" role="img" aria-label="Zeichnung Rückwand, 8 Löcher 4,5 mm, 1 Ausschnitt 122 mm"><path d="M2.00 541.00L449.00 541.00L449.78 540.84L450.41 540.41L450.84 539.78L451.00 539.00L451.00 2.00L450.84 1.22L450.41 0.59L449.78 0.16L449.00 0.00L2.00 0.00L1.22 0.16L0.59 0.59L0.16 1.22L-0.00 2.00L0.00 539.00L0.16 539.78L0.59 540.41L1.22 540.84L2.00 541.00Z"/><circle cx="225.50" cy="100.50" r="61.00"/><circle cx="165.50" cy="174.00" r="2.25"/><circle cx="165.50" cy="27.00" r="2.25"/><circle cx="285.50" cy="174.00" r="2.25"/><circle cx="285.50" cy="27.00" r="2.25"/><circle cx="250.00" cy="505.75" r="2.25"/><circle cx="250.00" cy="405.25" r="2.25"/><circle cx="424.50" cy="505.75" r="2.25"/><circle cx="424.50" cy="405.25" r="2.25"/></svg>
+        <h3 class="odsv-card__title">Rückwand, 1 Stück</h3>
+        <p class="odsv-card__text">451 × 541 × 3&nbsp;mm<br>Alu-Verbund weiß, FR<br>8 Löcher 4,5&nbsp;mm, 1 Ausschnitt 122&nbsp;mm</p>
+        <div class="odsv-cluster"><button type="button" class="odsv-btn odsv-btn--secondary odsv-btn--sm" data-svg aria-label="Rückwand als SVG laden">SVG laden</button><button type="button" class="odsv-btn odsv-btn--ghost odsv-btn--sm" data-dxf aria-label="DXF-Text der Rückwand kopieren">DXF kopieren</button></div>
+      </article></li>
+      <li class="odsv-col-12 odsv-col-md-6 odsv-col-lg-6"><article class="odsv-card platte" data-datei="bodenplatte_alu5_530x665_1x">
+        <svg class="plan" viewBox="0 0 530 665" data-w="530" data-h="665" role="img" aria-label="Zeichnung Bodenplatte, 4 Löcher 4,5 mm, unten 90° auf 9 mm gesenkt"><path d="M12.00 665.00L518.00 665.00L519.23 664.94L520.42 664.76L521.57 664.46L522.67 664.06L523.72 663.55L524.71 662.95L525.63 662.26L526.49 661.49L527.26 660.63L527.95 659.71L528.55 658.72L529.06 657.67L529.46 656.57L529.76 655.42L529.94 654.23L530.00 653.00L530.00 12.00L529.94 10.77L529.76 9.58L529.46 8.43L529.06 7.33L528.55 6.28L527.95 5.29L527.26 4.37L526.49 3.51L525.63 2.74L524.71 2.05L523.72 1.45L522.67 0.94L521.57 0.54L520.42 0.24L519.23 0.06L518.00 0.00L12.00 0.00L10.77 0.06L9.58 0.24L8.43 0.54L7.33 0.94L6.28 1.45L5.29 2.05L4.37 2.74L3.51 3.51L2.74 4.37L2.05 5.29L1.45 6.28L0.94 7.33L0.54 8.43L0.24 9.58L0.06 10.77L0.00 12.00L0.00 653.00L0.06 654.23L0.24 655.42L0.54 656.57L0.94 657.67L1.45 658.72L2.05 659.71L2.74 660.63L3.51 661.49L4.37 662.26L5.29 662.95L6.28 663.55L7.33 664.06L8.43 664.46L9.58 664.76L10.77 664.94L12.00 665.00Z"/><circle cx="27.00" cy="587.00" r="2.25"/><circle cx="27.00" cy="587.00" r="4.50"/><circle cx="27.00" cy="33.00" r="2.25"/><circle cx="27.00" cy="33.00" r="4.50"/><circle cx="503.00" cy="587.00" r="2.25"/><circle cx="503.00" cy="587.00" r="4.50"/><circle cx="503.00" cy="33.00" r="2.25"/><circle cx="503.00" cy="33.00" r="4.50"/></svg>
+        <h3 class="odsv-card__title">Bodenplatte, 1 Stück</h3>
+        <p class="odsv-card__text">530 × 665 × 5&nbsp;mm<br>Aluminium EN AW-6082 T6<br>4 Löcher 4,5&nbsp;mm, unten 90° auf 9&nbsp;mm gesenkt</p>
+        <div class="odsv-cluster"><button type="button" class="odsv-btn odsv-btn--secondary odsv-btn--sm" data-svg aria-label="Bodenplatte als SVG laden">SVG laden</button><button type="button" class="odsv-btn odsv-btn--ghost odsv-btn--sm" data-dxf aria-label="DXF-Text der Bodenplatte kopieren">DXF kopieren</button></div>
+      </article></li>
+    </ul>
+  </div>
+</section>
+
+<section class="ende" aria-labelledby="h-schluss">
+  <div class="odsv-container odsv-center schluss">
+    <h2 class="gigant" id="h-schluss">Jetzt du.</h2>
+    <p class="odsv-sub">Fang mit einer Ecke an. Die Anleitung führt dich durch jeden weiteren Schritt.</p>
+    <a class="odsv-btn odsv-btn--primary" href="https://claude.ai/artifact/ND599T3gJ53CZJJtSmceoU">Bauanleitung öffnen</a>
+  </div>
+  <div class="buehne" data-stage="ende" aria-hidden="true"></div>
+</section>
+</main>
+
+<footer class="odsv-footer">
+  <div class="odsv-container"><div class="odsv-footer__grid"><p>Stand 29.12.2026. Maße und Stückzahlen aus dem 3D-Modell, Kosten aus Suchergebnissen und Schätzungen. Privates Projekt, keine Verbindung zu Bambu Lab.</p><span class="odsv-wordmark">Gehäuse A1 mini</span></div></div>
+</footer>
+<script type="module" src="seite.js"></script>
+</body>
+</html>

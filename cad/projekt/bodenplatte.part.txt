@@ -1,0 +1,21 @@
+partdown 3
+part "Bodenplatte" {
+  material "Aluminium 6082-T6" (density: 2700 kg/m3, modulus: 70 GPa, yield: 240 MPa)
+  color "#c9ccd0"
+  bought
+  designation "Aluminiumblech massiv, EN AW-6082 T6, {breite:mm} x {tiefe:mm} x {dicke:mm} mm, 4 Bohrungen 4,5 mm, unten 90° auf 9 mm gesenkt, Kanten entgratet"
+
+  param breite = 530 mm in 300..900 mm "Breite"
+  param tiefe = 665 mm in 300..950 mm "Tiefe"
+  param dicke = 5 mm in 4..8 mm "Dicke"
+  param vorn = 60 mm in 20..120 mm "Überstand vorn"
+  param rand = 15 mm in 12..40 mm "Überstand seitlich und hinten"
+  let bx = breite - 2 * rand
+  let by = tiefe - vorn - rand
+  // Der Drucker steht darauf und hält mit seinem Gewicht das Gehäuse unten.
+  sketch zuschnitt on xy { platte = rect(breite, tiefe, center: [breite / 2 - rand, tiefe / 2 - vorn], corner: 12 mm) }
+  platte = extrude(zuschnitt, dicke, down: true)
+  // Vier Senkschrauben von unten greifen in die Verbindungsmuttern der Füße.
+  schrauben = hole(platte.bottom, at: [[12 mm, 18 mm, -dicke], [12 mm, by - 18 mm, -dicke], [bx - 12 mm, 18 mm, -dicke], [bx - 12 mm, by - 18 mm, -dicke]], d: 4.5 mm, countersink_d: 9 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

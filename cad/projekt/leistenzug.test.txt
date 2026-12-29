@@ -1,0 +1,43 @@
+{
+ "title": "Stecker ziehen",
+ "format": "5.161",
+ "target": 3,
+ "body": "leistenhalter[0]",
+ "inputs": [
+  "leistenhalter[0].leiste_h"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d1fdqeux2166136261;axis=z;parts=01wp6,1,0 07pvu,1,0 0vdna,1,0 1nssh,28,2 2w6pj,1,0 4ae7q,1,0 4j34w,1,0 4kovb,1,0 5rywu,2,0 5zm57,36,0 78b6x,32,1 7ou3y,1,0 84og2,1,0 8qn12,1,1 8uk0c,1,0 bhn3c,1,0 ebdjl,4,0 etyrr,2,0 f4swk,12,0 fkk70,1,0 fkw3d,4,0 i0czq,2,0 jdlqq,1,0 k5s9u,8,1 ka9tj,1,0 mvsto,1,0 nqaxp,1,0 o0hon,1,1 omoo3,2,0 p491b,24,0 p5fon,20,0 q7xa4,1,0 r8lk4,1,0 rfh0v,2,0 soo28,4,0 t5cfu,44,0 vfyqw,1,0 vj3sb,1,0 xdqrp,77,2 xg4k0,2,0 ywloe,1,0;1nssh:contact=-58.3,58.3,-53.8,46.8,-46.8,53.8 0,68,12.5,12.5,17.5,17.5 0,74,46,46,54,54;78b6x:contact=-58.3,58.3,-10,58.3 0,68,0,6 0,74,0,33;8qn12:contact=-58.3,58.3,-58.3,58.3 0,68,0,0 0,74,23.5,74;k5s9u:contact=-58.3,58.3,-58.3,-10 0,68,0,6 0,74,0,74;o0hon:contact=-58.3,58.3,-37.5,37.5 0,68,12.5,65.5 0,74,4.8,74;xdqrp:contact=-58.3,58.3,-54,46.5,-46.5,54 0,68,0,0,22,22 0,74,46.2,46.2,53.8,53.8;k5s9u:material=PETG;xdqrp:material=1018 steel;leistenhalter[0].leiste_h @ leistenhalter[0].leiste_h:mm1:50 @ leistenhalter[0].leiste_h=50;o0hon:layout=19900,0,0,39,137.3,116.5,68,74;#=1yhy8w3",
+  "touches": "0=1;0:k5s9u=0.29;0:xdqrp=1;1=1;1:o0hon=1",
+  "strength": "formed=",
+  "answer": "source=d1fdqeux2166136261;axis=z;solid=2461923322;strength=783780060;up=[1,0,0];asked=1247903204;seconds=10"
+ },
+ "partBox": [
+  [-58.25,0,0],
+  [58.25,68,74]
+ ],
+ "partUp": [1,0,0],
+ "down": [-1,0,0],
+ "loadDuration": "60 s",
+ "temperature": "35 °C",
+ "clamps": [
+  {
+   "name": "Schrauben",
+   "faces": [
+    "schraube_b hole [0,-1,0] from [-52.5,0,47.75] to [-48,12.5,52.25] 0t7z-lpm3-314-@mq2f",
+    "schraube_a hole [0,-1,0] from [48,0,47.75] to [52.5,12.5,52.25] 0t7z-lpm3-314-@liju"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Zug am Stecker",
+   "faces": [
+    "klaue flat [0,-1,0] from [-38.25,64,4] to [-29.25,64,74] 0t7z-m3x4-100-h4k9-@ltl9",
+    "klaue flat [0,-1,0] from [29.25,64,4] to [38.25,64,74] 0t7z-s0yb-100-q3fe-@ltl9"
+   ],
+   "force": [0,"100 N",0]
+  }
+ ]
+}

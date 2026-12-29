@@ -1,0 +1,16 @@
+partdown 3
+part "Abdeckkappe" {
+  material "PETG"
+  color "#1c1c1e"
+  made by print(walls: 2, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Kleine Rippen klemmen die Kappe in der Bohrung.
+  sketch kreis on xy { umriss = circle(d: 11.6 mm) + spin(circle(d: 1.2 mm, center: [5.4 mm, 0]), count: 5) }
+  kappe = extrude(kreis, 3 mm)
+  // Der Schlitz hilft beim Heraushebeln.
+  sketch schlitz_plan on kappe.top { schlitz = rect(7 mm, 1.4 mm) }
+  schlitz = cut(schlitz_plan, depth: 1 mm)
+  frame print_bed = place(kappe.bottom, at: [0, 0])
+  frame o = place(origin: [0, 0, 3 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

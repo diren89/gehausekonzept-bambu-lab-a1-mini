@@ -1,0 +1,29 @@
+partdown 3
+part "Steckdosenleiste 3-fach" {
+  material "ABS"
+  // rough: Gewicht mit Kabel geschätzt. Das Kabel ist nicht gezeichnet.
+  mass 450 g
+  color "#4a4e52"
+  bought
+  designation "Steckdosenleiste 3-fach mit Schalter und Überspannungsschutz, 1,5 m Kabel, etwa {laenge:mm} x {breite:mm} x {hoehe:mm} mm"
+
+  // rough: Händler nennen 250 bis 280 mm Länge und 75 bis 90 mm Breite. Vor dem Druck nachmessen.
+  param laenge = 265 mm in 230..290 mm "Länge"
+  param breite = 75 mm in 60..95 mm "Breite"
+  param hoehe = 50 mm in 40..60 mm "Höhe"
+  let mitte = -laenge / 2 + 50 mm
+  sketch umriss on xy { koerper = rect(laenge, breite, corner: 10 mm) }
+  koerper = extrude(umriss, hoehe)
+  oberkante = fillet(edges(koerper.top, koerper.sides), 4 mm)
+  // Drei Steckdosen, das Ende mit dem Schalter bleibt frei.
+  sketch dosen_plan on koerper.top { dosen = repeat(circle(d: 40 mm), at: row(from: [mitte, 0], to: [mitte + 110 mm, 0], count: 3)) }
+  dosen = cut(dosen_plan, depth: 17 mm)
+  kontakte = hole(dosen.floor.near([mitte, 0, hoehe - 17 mm]), at: [[mitte - 6.7 mm, 6.7 mm], [mitte + 6.7 mm, -6.7 mm]], d: 5 mm, depth: 12 mm)
+  kontakte_b = hole(dosen.floor.near([mitte + 55 mm, 0, hoehe - 17 mm]), at: [[mitte + 48.3 mm, 6.7 mm], [mitte + 61.7 mm, -6.7 mm]], d: 5 mm, depth: 12 mm)
+  kontakte_c = hole(dosen.floor.near([mitte + 110 mm, 0, hoehe - 17 mm]), at: [[mitte + 103.3 mm, 6.7 mm], [mitte + 116.7 mm, -6.7 mm]], d: 5 mm, depth: 12 mm)
+  // Der Wippschalter sitzt am rechten Ende.
+  sketch schalter_plan on xy(hoehe - 1 mm) { schalter = rect(18 mm, 28 mm, center: [laenge / 2 - 38 mm, 0], corner: 2 mm) }
+  schalter = extrude(schalter_plan, 4 mm)
+  color schalter.top "#c8442f"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

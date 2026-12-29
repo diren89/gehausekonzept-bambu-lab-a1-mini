@@ -1,0 +1,21 @@
+partdown 3
+part "Türanschlag mit Magneten" {
+  material "PETG"
+  color "#1c1c1e"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+
+  param hoehe = 112 mm in 80..150 mm "Höhe"
+  // Sitzt innen am rechten Pfosten und stoppt die Tür.
+  sketch profil on xy { arm = polygon([[-9 mm, 24.1 mm], [-24.2 mm, 24.1 mm], [-24.2 mm, 6.4 mm], [-62 mm, 6.4 mm], [-62 mm, 15 mm], [-38 mm, 15 mm], [-32 mm, 21 mm], [-32 mm, 28 mm], [-9 mm, 28 mm]]) }
+  arm = extrude(profil, hoehe)
+  // Der Magnet kommt von hinten hinein. Vorn hält ihn der Steg, hinten der verschraubte Deckel.
+  magnete = hole(arm.back.near([-50 mm, 15 mm, 10 mm]), at: [[-50 mm, 15 mm, hoehe / 2 - 46 mm], [-50 mm, 15 mm, hoehe / 2 + 46 mm]], d: 10.2 mm, depth: 5.6 mm)
+  // Zwei Schrauben halten den Magnetdeckel.
+  deckel = hole(arm.back.near([-50 mm, 15 mm, 10 mm]), at: [[-50 mm, 15 mm, hoehe / 2 - 25 mm], [-50 mm, 15 mm, hoehe / 2 + 25 mm]], d: 2.6 mm, depth: 7.5 mm)
+  // Vorn taucht der Schraubenkopf des Griffs ein. Er zieht die Tür zu.
+  kopf = hole(arm.front.near([-50 mm, 6.4 mm, 10 mm]), at: [[-50 mm, 6.4 mm, hoehe / 2 - 46 mm], [-50 mm, 6.4 mm, hoehe / 2 + 46 mm]], d: 9 mm, depth: 2.2 mm)
+  halter = hole(arm.back.near([-17 mm, 28 mm, 10 mm]), at: [-17 mm, 28 mm, hoehe / 2], d: 3.4 mm)
+  frame print_bed = place(arm.bottom, at: [0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

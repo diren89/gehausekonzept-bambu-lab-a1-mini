@@ -1,0 +1,19 @@
+partdown 3
+part "Magnetdeckel" {
+  material "PETG"
+  color "#1c1c1e"
+  made by print(walls: 4, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+
+  param hoehe = 112 mm in 80..150 mm "Höhe"
+  param dicke = 3 mm in 2..4 mm "Dicke"
+  // Verschließt beide Magnetmulden von hinten, lösbar nur mit Werkzeug.
+  sketch platte_plan on xy { platte = rect(21 mm, hoehe - 1 mm, corner: 3 mm) }
+  platte = extrude(platte_plan, dicke)
+  // Die Zapfen halten die Magnete ohne Kleber am Grund der Mulden.
+  sketch zapfen_plan on platte.top { zapfen = circle(d: 9.6 mm, center: [0, 46 mm]) + circle(d: 9.6 mm, center: [0, -46 mm]) }
+  zapfen = extrude(zapfen_plan, 2.4 mm)
+  schrauben = hole(platte.bottom, at: [[0, 25 mm], [0, -25 mm]], d: 3.4 mm)
+  frame print_bed = place(platte.bottom, at: [0, 0])
+  frame o = place(origin: [0, 0, dicke], z: [0, 0, 1], x: [1, 0, 0])
+}

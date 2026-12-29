@@ -1,0 +1,50 @@
+{
+ "title": "Dachklammer mit Spule",
+ "format": "5.161",
+ "target": 3,
+ "body": "klammern[16]",
+ "inputs": [
+  "spule.mass",
+  "dach.mass",
+  "spulenhalter.mass"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d1fdqeux2166136261;axis=z;parts=01wp6,1,0 07pvu,1,0 0vdna,1,0 1nssh,28,0 2w6pj,1,0 4ae7q,1,0 4j34w,1,0 4kovb,1,0 5rywu,2,0 5zm57,35,0 78b6x,32,0 7ou3y,1,0 84og2,1,0 8qn12,1,0 8uk0c,1,0 bhn3c,2,0 ebdjl,4,0 etyrr,2,0 f4swk,12,1 fkk70,1,1 fkw3d,4,0 i0czq,2,0 jdlqq,1,0 k5s9u,8,1 ka9tj,1,0 mvsto,1,0 nqaxp,1,0 o0hon,1,0 omoo3,2,0 p491b,24,0 p5fon,20,0 q7xa4,1,0 r8lk4,1,0 rfh0v,2,0 soo28,4,0 t5cfu,44,0 vfyqw,1,0 vj3sb,1,0 xdqrp,77,1 xg4k0,2,0 ywloe,1,1;f4swk:contact=-5.7,5.7,-5.7,5.7 -6,14,-6,-3 -15,7,-8,-4;fkk70:contact=-5.7,5.7,-5.7,5.7 -6,14,-6,4 -15,7,0.5,7;k5s9u:contact=-5.7,5.7,-5.7,5.7 -6,14,-6,14 -15,7,-15,7;xdqrp:contact=-5.7,5.7,-2.845,2.85 -6,14,-2.849,2.849 -15,7,-6,5.8;ywloe:contact=-5.7,5.7,-5.7,5.7 -6,14,7.5,14 -15,7,-15,-15;k5s9u:material=PETG;xdqrp:material=1018 steel;fkk70:material=PETG;spule.mass @ spule.mass:g1:1250 @ spule.mass=1250;dach.mass @ dach.mass:g1:929.2291 @ dach.mass=929.2291;spulenhalter.mass @ spulenhalter.mass:g1:302.0264 @ spulenhalter.mass=302.0264;k5s9u:layout=80000,400.1,-174,278,271,11.4,20,22;ywloe:layout=244000,0,-174,278,-16.5,11.4,20,22;vj3sb:layout=22400,0,-73,200.5,51.3,11.4,20,22;2w6pj:layout=40000,0,-64,158,97,11.4,20,22;making=rbh0mv;weighed=1t2m8z7,qhhciq 1eqe3ba,1pwshzv 1q54jc6,qhhciq;#=14o2522",
+  "touches": "0=1;0:k5s9u=1;0:xdqrp=1;0:fkk70=1;1=1;1:k5s9u=1;1:xdqrp=0.4;1:fkk70=0.81;2=1;2:k5s9u=1;2:ywloe=1",
+  "strength": "formed=",
+  "answer": "source=d1fdqeux2166136261;axis=z;solid=3314909338;strength=1291014180;up=[0,0,-1];asked=2947153823;seconds=5"
+ },
+ "partBox": [
+  [-5.7,-6,-15],
+  [5.7,14,7]
+ ],
+ "partUp": [0,0,-1],
+ "down": [0,0,1],
+ "loadDuration": "60 s",
+ "temperature": "40 °C",
+ "clamps": [
+  {
+   "name": "Schraube",
+   "faces": [
+    "loch hole [0,0,-1] from [-1.7,-1.7,0] to [1.7,1.7,4] 0t7z-lpm3-314-@f73f"
+   ]
+  },
+  {
+   "name": "Schiene",
+   "faces": [
+    "winkel flat [0,0,-1] from [-5.7,-6,0] to [5.7,7.3,0] 0t7z-bt4j-94-c9j7-@hbrs"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Anteil Dach und Ruck",
+   "faces": [
+    "winkel flat [0,0,-1] from [-5.7,7.3,-15] to [5.7,14,-15] 0t7z-o4ff-100-kvrr-@7z4a"
+   ],
+   "force": [0,0,"30 N"]
+  }
+ ]
+}

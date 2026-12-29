@@ -1,0 +1,40 @@
+partdown 3
+part "Lüftungsblende links" {
+  material "PETG"
+  color "#1c1c1e"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+
+  param breite = 150.6 mm in 100..165 mm "Breite"
+  param hoehe = 89.5 mm in 80..110 mm "Höhe"
+
+  sketch platte_plan on xy { platte = rect(breite - 0.4 mm, hoehe, center: [breite / 2, hoehe / 2]) }
+  platte = extrude(platte_plan, 3 mm)
+  // why: Oben bleibt Luft offen, damit Wärme auch bei stehendem Lüfter abzieht.
+  let mitte = breite / 2 - 5 mm
+  sketch schlitz_plan on platte.top {
+    s0 = slot(from: [mitte + -50 mm, 27.0 mm], to: [mitte + -50 mm, 63.0 mm], width: 5 mm)
+    s1 = slot(from: [mitte + -40 mm, 23.0 mm], to: [mitte + -40 mm, 67.0 mm], width: 5 mm)
+    s2 = slot(from: [mitte + -30 mm, 20.2 mm], to: [mitte + -30 mm, 69.8 mm], width: 5 mm)
+    s3 = slot(from: [mitte + -20 mm, 19.0 mm], to: [mitte + -20 mm, 71.0 mm], width: 5 mm)
+    s4 = slot(from: [mitte + -10 mm, 19.7 mm], to: [mitte + -10 mm, 70.3 mm], width: 5 mm)
+    s5 = slot(from: [mitte + 0 mm, 22.2 mm], to: [mitte + 0 mm, 67.8 mm], width: 5 mm)
+    s6 = slot(from: [mitte + 10 mm, 26.0 mm], to: [mitte + 10 mm, 64.0 mm], width: 5 mm)
+    s7 = slot(from: [mitte + 20 mm, 30.4 mm], to: [mitte + 20 mm, 59.6 mm], width: 5 mm)
+    s8 = slot(from: [mitte + 30 mm, 34.5 mm], to: [mitte + 30 mm, 55.5 mm], width: 5 mm)
+    s9 = slot(from: [mitte + 40 mm, 37.5 mm], to: [mitte + 40 mm, 52.5 mm], width: 5 mm)
+    s10 = slot(from: [mitte + 50 mm, 38.9 mm], to: [mitte + 50 mm, 51.1 mm], width: 5 mm)
+  }
+  schlitze = cut(schlitz_plan)
+
+  // Stege versteifen die Blende und verbinden sie mit der Nachbarblende.
+  sketch steg_plan on xy(2 mm) {
+    links = rect(4 mm, 60 mm, center: [2.2 mm, 34 mm])
+    unten = rect(breite - 0.4 mm, 4 mm, center: [breite / 2, 6 mm])
+  }
+  stege = extrude(steg_plan, 13 mm)
+  frame quer = place(origin: [0, 0, 9 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  verbinder = hole(quer, at: [[20 mm, 0], [54 mm, 0]], d: 3.4 mm)
+  frame print_bed = place(platte.bottom, at: [0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

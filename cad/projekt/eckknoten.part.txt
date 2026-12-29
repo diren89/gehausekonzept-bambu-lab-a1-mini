@@ -1,0 +1,56 @@
+partdown 3
+part "Eckknoten" {
+  material "PETG"
+  color "#1c1c1e"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+
+  param schenkel = 100 mm in 95..150 mm "Schenkellänge"
+  param kern = 24 mm in 22..28 mm "Kernbreite"
+  param falz = 10 mm in 8..12 mm "Auflage der Scheibe"
+  param lippe = 6 mm in 4..8 mm "Dicke der Lippe"
+  // why: 12 oder 18 mm ergibt die linke oder rechte Ecke. So kreuzen sich die drei Stangen nie.
+  param versatz = 12 mm in 12..18 mm "Lage der Stangen"
+  param senkung = 12 mm in 10.5..12 mm "Platz für den Steckschlüssel"
+  let breit = kern + falz
+  let quer = 30 mm - versatz
+  let nah = 64 mm + (versatz - 12 mm) * 2
+  let fern = 140 mm - nah
+  // Drei gleiche Schenkel, einer je Kante des Gehäuses.
+  sketch schenkel_x_profil on yz { umriss = polygon([[0, 0], [breit, 0], [breit, lippe], [kern, lippe], [kern, kern], [lippe, kern], [lippe, breit], [0, breit]]) }
+  schenkel_x = extrude(schenkel_x_profil, schenkel)
+  sketch schenkel_y_profil on xz { umriss = polygon([[0, 0], [breit, 0], [breit, lippe], [kern, lippe], [kern, kern], [lippe, kern], [lippe, breit], [0, breit]]) }
+  schenkel_y = extrude(schenkel_y_profil, schenkel, down: true)
+  sketch schenkel_z_profil on xy { umriss = polygon([[0, 0], [breit, 0], [breit, lippe], [kern, lippe], [kern, kern], [lippe, kern], [lippe, breit], [0, breit]]) }
+  schenkel_z = extrude(schenkel_z_profil, schenkel)
+
+  // Die Außenkanten sind gebrochen und lassen sich so ohne Stützen drucken.
+  fase = chamfer(edges(near: [50 mm, 0, 0]) + edges(near: [0, 50 mm, 0]) + edges(near: [0, 0, 50 mm]), 8 mm)
+  // Durchgänge der Gewindestangen, außen mit Platz für Mutter und Kappe.
+  frame stange_x_ort = place(origin: [0, versatz, quer], z: [-1, 0, 0])
+  stange_x = hole(stange_x_ort, at: [0, 0], d: 4.5 mm, counterbore_d: senkung, counterbore_depth: 8 mm)
+  frame stange_y_ort = place(origin: [quer, 0, versatz], z: [0, -1, 0])
+  stange_y = hole(stange_y_ort, at: [0, 0], d: 4.5 mm, counterbore_d: senkung, counterbore_depth: 8 mm)
+  frame stange_z_ort = place(origin: [versatz, quer, 0], z: [0, 0, -1])
+  stange_z = hole(stange_z_ort, at: [0, 0], d: 4.5 mm, counterbore_d: senkung, counterbore_depth: 8 mm)
+  // Ein Zylinderstift 4 x 16 richtet jeden Stoß aus.
+  stift_x = hole(schenkel_x.end, at: [schenkel, 19.5 mm, 19.5 mm], d: 4.3 mm, depth: 8.5 mm)
+  stift_y = hole(schenkel_y.end, at: [19.5 mm, schenkel, 19.5 mm], d: 4.3 mm, depth: 8.5 mm)
+  stift_z = hole(schenkel_z.end, at: [19.5 mm, 19.5 mm, schenkel], d: 4.3 mm, depth: 8.5 mm)
+  // Hier greifen die Schrauben der Scheibenklammern.
+  frame schraube_xy_ort = place(origin: [nah, kern, 17 mm], z: [0, 1, 0])
+  schraube_xy = hole(schraube_xy_ort, at: [0, 0], d: 2.6 mm, depth: 8.5 mm)
+  frame schraube_xz_ort = place(origin: [fern, 17 mm, kern], z: [0, 0, 1])
+  schraube_xz = hole(schraube_xz_ort, at: [0, 0], d: 2.6 mm, depth: 8.5 mm)
+  frame schraube_yz_ort = place(origin: [17 mm, nah, kern], z: [0, 0, 1])
+  schraube_yz = hole(schraube_yz_ort, at: [0, 0], d: 2.6 mm, depth: 8.5 mm)
+  frame schraube_yx_ort = place(origin: [kern, fern, 17 mm], z: [1, 0, 0])
+  schraube_yx = hole(schraube_yx_ort, at: [0, 0], d: 2.6 mm, depth: 8.5 mm)
+  frame schraube_zx_ort = place(origin: [kern, 17 mm, nah], z: [1, 0, 0])
+  schraube_zx = hole(schraube_zx_ort, at: [0, 0], d: 2.6 mm, depth: 8.5 mm)
+  frame schraube_zy_ort = place(origin: [17 mm, kern, fern], z: [0, 1, 0])
+  schraube_zy = hole(schraube_zy_ort, at: [0, 0], d: 2.6 mm, depth: 8.5 mm)
+
+  frame print_bed = place(schenkel_x.bottom, at: [0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,18 @@
+partdown 3
+part "Standfuß" {
+  material "PETG"
+  color "#1c1c1e"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+
+  param hoehe = 15 mm in 12..30 mm "Luftspalt unter dem Rahmen"
+  // Der Fuß hebt den Rahmen an, damit unten ringsum Luft einströmt.
+  sketch profil on xz { halb = polygon([[0, -hoehe], [11 mm, -hoehe], [12 mm, 1 mm - hoehe], [12 mm, 0], [5.8 mm, 0], [5.8 mm, 7 mm], [5.3 mm, 7.5 mm], [0, 7.5 mm]]) }
+  fuss = revolve(profil, axis: y)
+  stange = hole(fuss.bottom, at: [0, 0], d: 4.5 mm)
+  // Die lange Mutter spannt den Rahmen und nimmt unten die Schraube der Bodenplatte auf.
+  sketch mutter_plan on fuss.bottom { sechskant = ngon(6, across: 7.3 mm) }
+  mutter = cut(mutter_plan, depth: 12 mm)
+  frame print_bed = place(fuss.bottom, at: [0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Schraube" {
+  material "1018 steel"
+  color "#b9bec2"
+  bought
+  designation "Linsenkopfschraube ISO 7045 M{nenn:mm} x {laenge:mm}"
+  param nenn = 3 mm in 3..4 mm "Gewinde"
+  param laenge = 10 mm in 6..60 mm "Länge"
+  sketch kopf_plan on xy { kopf = circle(d: nenn * 1.9) }
+  kopf = extrude(kopf_plan, nenn * 0.6)
+  sketch schaft_plan on xy { schaft = circle(d: nenn) }
+  schaft = extrude(schaft_plan, laenge, down: true)
+  sketch kreuz_plan on kopf.top { kreuz = rect(nenn * 0.9, nenn * 0.2) + rect(nenn * 0.2, nenn * 0.9) }
+  kreuz = cut(kreuz_plan, depth: nenn * 0.3)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

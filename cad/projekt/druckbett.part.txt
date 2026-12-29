@@ -1,0 +1,13 @@
+partdown 3
+part "Druckbett (Platzhalter)" {
+  material "6061-T6"
+  mass 300 g
+  color "#a39a7c"
+  bought
+  designation ""
+  // rough: Bettgröße und Weg sind geschätzt.
+  sketch plan on xy { bett = rect(184 mm, 184 mm, corner: 6 mm) }
+  bett = extrude(plan, 6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame schlitten = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

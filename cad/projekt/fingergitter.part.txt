@@ -1,0 +1,21 @@
+partdown 3
+part "Lüftergitter 120 mm" {
+  material "1018 steel"
+  color "#c9ccd0"
+  bought
+  designation "Fingerschutzgitter aus Draht für 120-mm-Lüfter, Lochabstand 105 mm, höchstens 9 mm Lücke"
+  param draht = 1.6 mm in 1.4..2 mm "Drahtdicke"
+  // Fünf Ringe im Abstand von 10 mm, dazwischen bleiben gut 8 mm frei.
+  sketch ringe_plan on xy(draht - 0.2 mm) { ringe = (circle(r: 14 mm + draht / 2) - circle(r: 14 mm - draht / 2)) + (circle(r: 24 mm + draht / 2) - circle(r: 24 mm - draht / 2)) + (circle(r: 34 mm + draht / 2) - circle(r: 34 mm - draht / 2)) + (circle(r: 44 mm + draht / 2) - circle(r: 44 mm - draht / 2)) + (circle(r: 54 mm + draht / 2) - circle(r: 54 mm - draht / 2)) }
+  ringe = extrude(ringe_plan, draht)
+  // Zwei Drähte tragen die Ringe, eine kleine Scheibe schließt die Mitte. Sie enden in den vier Ösen.
+  sketch draehte_plan on xy {
+    draehte = turn(rect(146 mm, draht), 45 deg) + turn(rect(146 mm, draht), -45 deg)
+    oesen = repeat(circle(d: 8 mm), at: [[52.5 mm, 52.5 mm], [-52.5 mm, 52.5 mm], [52.5 mm, -52.5 mm], [-52.5 mm, -52.5 mm]])
+    mitte = circle(d: 10 mm)
+    traeger = draehte + oesen + mitte
+  }
+  draehte = extrude(draehte_plan, draht)
+  oesen = hole(draehte.bottom, at: grid(center: [0, 0], count: [2, 2], step: [105 mm, 105 mm]), d: 4.4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

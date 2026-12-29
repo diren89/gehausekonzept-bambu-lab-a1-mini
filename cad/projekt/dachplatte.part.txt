@@ -1,0 +1,21 @@
+partdown 3
+part "Dachplatte" {
+  material "Aluminium composite" (density: 1270 kg/m3)
+  color "#f6f5f1"
+  bought
+  designation "Alu-Verbundplatte weiß, schwer entflammbar (B1), {breite:mm} x {hoehe:mm} x {dicke:mm} mm, 6 Bohrungen 4,5 mm nach Zeichnung"
+  param breite = 451 mm in 200..900 mm "Breite"
+  param hoehe = 541 mm in 200..900 mm "Höhe"
+  param dicke = 3 mm in 2..4 mm "Dicke"
+
+  // Beim Kunststoffhändler fertig zugeschnitten bestellen.
+  sketch zuschnitt on xy { platte = rect(breite, hoehe, center: [breite / 2, hoehe / 2], corner: 2 mm) }
+  platte = extrude(zuschnitt, dicke)
+  param halter_x = 115.5 mm in 60..390 mm "Spulenhalter, Abstand links"
+  param halter_y = 191.5 mm in 150..300 mm "Spulenhalter, Abstand vorn"
+  param fuehrung_x = 233.5 mm in 60..390 mm "Filamentführung, Abstand links"
+  param fuehrung_y = 150.5 mm in 60..300 mm "Filamentführung, Abstand vorn"
+  // Sechs Löcher für Spulenhalter und Filamentführung.
+  halterloecher = hole(platte.top, at: [[halter_x - 4 mm, halter_y + 34 mm], [halter_x + 26 mm, halter_y + 34 mm], [halter_x - 4 mm, halter_y + 74 mm], [halter_x + 26 mm, halter_y + 74 mm], [fuehrung_x, fuehrung_y + 22 mm], [fuehrung_x, fuehrung_y - 22 mm]], d: 4.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

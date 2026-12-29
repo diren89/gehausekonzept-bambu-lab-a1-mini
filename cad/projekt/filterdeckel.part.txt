@@ -1,0 +1,16 @@
+partdown 3
+part "Filterdeckel" {
+  material "PETG"
+  color "#1c1c1e"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Verschließt das Filterfach. Zwei Schrauben lösen, Filter seitlich herausziehen.
+  sketch platte_plan on yz { platte = rect(158 mm, 29 mm, center: [0, 15 mm], corner: 3 mm) }
+  platte = extrude(platte_plan, 4 mm)
+  sketch zunge_plan on yz { zunge = rect(132.4 mm, 24 mm, center: [0, 12.6 mm]) }
+  zunge = extrude(zunge_plan, 12 mm, down: true)
+  loecher = hole(platte.right, at: [[-73.5 mm, 15 mm], [73.5 mm, 15 mm]], d: 3.4 mm)
+  frame print_bed = place(platte.right, at: [0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

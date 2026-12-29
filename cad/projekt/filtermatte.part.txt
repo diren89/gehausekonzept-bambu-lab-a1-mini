@@ -1,0 +1,10 @@
+partdown 3
+part "Filtermatte" {
+  material "Activated carbon foam" (density: 60 kg/m3)
+  color "#4a4d50"
+  bought
+  designation "Aktivkohle-Filtermatte 130 x 130 x 10 mm"
+  sketch plan on xy { matte = rect(130 mm, 130 mm) }
+  matte = extrude(plan, 10 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

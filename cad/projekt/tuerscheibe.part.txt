@@ -1,0 +1,22 @@
+partdown 3
+part "Türscheibe" {
+  material "Clear polycarbonate" (density: 1200 kg/m3)
+  color "#d5e6ea"
+  bought
+  designation "Polycarbonat klar, {breite:mm} x {hoehe:mm} x {dicke:mm} mm, Bohrungen nach Zeichnung"
+  param breite = 416 mm in 200..900 mm "Breite"
+  param hoehe = 449 mm in 200..900 mm "Höhe"
+  param dicke = 3 mm in 2..4 mm "Dicke"
+  param scharnier_u = 40 mm in 30..200 mm "Unteres Scharnier"
+  param scharnier_o = 383 mm in 100..800 mm "Oberes Scharnier"
+  param griff_z = 265 mm in 60..700 mm "Griffmitte"
+  // Beim Kunststoffhändler fertig zugeschnitten bestellen.
+  sketch zuschnitt on xy { platte = rect(breite, hoehe, center: [breite / 2, hoehe / 2], corner: 2 mm) }
+  platte = extrude(zuschnitt, dicke)
+  // Bohrungen für zwei Scharniere und den Griff.
+  scharnier = hole(platte.top, at: [[13 mm, scharnier_u - 15 mm], [13 mm, scharnier_u + 15 mm], [31 mm, scharnier_u - 15 mm], [31 mm, scharnier_u + 15 mm], [13 mm, scharnier_o - 15 mm], [13 mm, scharnier_o + 15 mm], [31 mm, scharnier_o - 15 mm], [31 mm, scharnier_o + 15 mm]], d: 3.4 mm)
+  griff = hole(platte.top, at: [[breite - 13 mm, griff_z - 46 mm], [breite - 13 mm, griff_z + 46 mm]], d: 4.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Drehachse: 4 mm links neben und 6 mm vor der Innenseite der Scheibe.
+  frame achse = place(origin: [-4 mm, 40 mm, 6 mm], z: [0, -1, 0], x: [1, 0, 0])
+}

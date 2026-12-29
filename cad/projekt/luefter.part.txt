@@ -1,0 +1,20 @@
+partdown 3
+part "Lüfter 120 mm" {
+  material "PBT" (density: 1300 kg/m3)
+  mass 180 g
+  color "#5d6468"
+  bought
+  designation "Lüfter 120 x 120 x 25 mm, 12 V, mit Drehzahlregler und 12-V-Steckernetzteil"
+  sketch rahmen_plan on xy { rahmen = rect(120 mm, 120 mm, corner: 8 mm) - circle(d: 114 mm) }
+  rahmen = extrude(rahmen_plan, 25 mm)
+  sketch nabe_plan on xy(3 mm) { nabe = circle(d: 40 mm) }
+  nabe = extrude(nabe_plan, 21 mm)
+  sketch blatt_u on xy(5 mm) { blatt = turn(rect(37 mm, 3 mm, center: [36 mm, 0]), -14 deg) }
+  sketch blatt_o on xy(20 mm) { blatt = turn(rect(37 mm, 3 mm, center: [36 mm, 0]), 14 deg) }
+  fluegel = loft([blatt_u, blatt_o])
+  mehr = spin(fluegel, count: 7, about: z)
+  sketch streben_plan on xy(22 mm) { kreuz = rect(116 mm, 5 mm) + rect(5 mm, 116 mm) }
+  streben = extrude(streben_plan, 3 mm)
+  schrauben = hole(rahmen.top, at: grid(center: [0, 0], count: [2, 2], step: [105 mm, 105 mm]), d: 4.4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

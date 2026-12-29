@@ -1,0 +1,22 @@
+partdown 3
+part "Türgriff" {
+  material "PETG"
+  color "#1c1c1e"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+
+  param laenge = 116 mm in 100..150 mm "Länge"
+  // Flacher Bogen, seitlich liegend gedruckt.
+  sketch bogen on yz {
+    bogen = polygon([[0, -laenge / 2], [-8 mm, -laenge / 2], [-30 mm, 24 mm - laenge / 2], [-30 mm, laenge / 2 - 24 mm], [-8 mm, laenge / 2], [0, laenge / 2]], corner: 3 mm)
+    frei = polygon([[1 mm, 22 mm - laenge / 2], [-9 mm, 22 mm - laenge / 2], [-22 mm, 36 mm - laenge / 2], [-22 mm, laenge / 2 - 36 mm], [-9 mm, laenge / 2 - 22 mm], [1 mm, laenge / 2 - 22 mm]], corner: [0, 4 mm, 6 mm, 6 mm, 4 mm, 0])
+    umriss = bogen - frei
+  }
+  griff = extrude(bogen, 18 mm, both: true)
+  weich = fillet(edges(griff.right, griff.sides) + edges(griff.left, griff.sides), 1.5 mm)
+  frame rueck = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  // Die Schrauben schneiden ihr Gewinde selbst.
+  schrauben = hole(rueck, at: [[0, 46 mm], [0, -46 mm]], d: 3.4 mm, depth: 9 mm)
+  frame print_bed = place(griff.right, at: [0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

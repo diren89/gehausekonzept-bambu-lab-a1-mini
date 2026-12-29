@@ -1,0 +1,66 @@
+{
+ "title": "Türblatt: 5 kg",
+ "format": "5.161",
+ "target": 2.5,
+ "body": "tuer.baender[1]",
+ "inputs": [
+  "(tuer.scheibe.mass + 5 kg) * gravity * tuer.scheibe.xsize / 343 mm"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d1fdqeux2166136261;axis=z;parts=01wp6,1,0 07pvu,1,0 0vdna,1,0 1nssh,28,1 2w6pj,1,0 4ae7q,1,0 4j34w,1,0 4kovb,1,0 5rywu,2,0 5zm57,36,0 78b6x,32,0 7ou3y,1,0 84og2,1,0 8qn12,1,0 8uk0c,1,0 bhn3c,2,0 ebdjl,4,0 etyrr,2,0 f4swk,12,0 fkk70,1,0 fkw3d,4,0 i0czq,2,0 jdlqq,1,0 k5s9u,8,0 ka9tj,1,0 mvsto,1,0 nqaxp,1,1 o0hon,1,0 omoo3,2,0 p491b,24,0 p5fon,20,0 q7xa4,1,0 r8lk4,1,0 rfh0v,2,1 soo28,4,0 t5cfu,44,0 vfyqw,1,0 vj3sb,1,0 xdqrp,77,5 xg4k0,1,0 ywloe,1,0;1nssh:contact=38.5,88,39,47 -4.5,4.5,-3.5,3.5 0,50,0,0;nqaxp:contact=38.5,88,47,88 -4.5,4.5,3,4.5 0,50,0,50;rfh0v:contact=38.5,88,38.5,47.5 -4.5,4.5,-4.5,4.5 0,50,0,50;xdqrp:contact=38.5,88,39.2,57.2,57.2,75.2,75.2,46.8,62.8,62.8,80.8,80.8 -4.5,4.5,-4.5,-4.5,-4.5,-4.5,-3.8,3.8,4.5,4.5,4.5,4.5 0,50,0,7.2,7.2,37.2,37.2,12.8,12.8,42.8,42.8,50;xdqrp:material=1018 steel;(tuer.scheibe.mass + 5 kg) * gravity * tuer.scheibe.xsize / 343 mm @ tuer.scheibe.mass:g1:672.034 tuer.scheibe.xsize:mm1:416 @ (((tuer.scheibe.mass+5000)*9806.65*tuer.scheibe.xsize/343)/1000000)=67.46192;xdqrp:layout=9910,367.1,231.6,283.1,-16.8,49.5,9,50;rfh0v:layout=3850,171.5,28.3,11.8,-146.5,49.5,9,50;nqaxp:layout=187000,0,255,4.5,-133.5,49.5,9,50;making=rbh0mv;weighed=w5331k,qhhciq;#=bkxcdu",
+  "touches": "0=1;0:xdqrp=1;1=1;1:xdqrp=1;2=1;2:xdqrp=1;3=1;3:xdqrp=1;4=1;4:xdqrp=0.94;4:rfh0v=1;5=1;5:xdqrp=1;5:rfh0v=1",
+  "strength": "formed=",
+  "answer": "source=d1fdqeux2166136261;axis=z;solid=4142102338;strength=1298884599;up=[0,0,1];asked=4280537916;seconds=10"
+ },
+ "partBox": [
+  [38.5,-4.5,0],
+  [88,4.5,50]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": "60 s",
+ "temperature": "35 °C",
+ "clamps": [
+  {
+   "name": "Schraube 1",
+   "faces": [
+    "schrauben hole [0,1,0] from [58.3,-4,8.3] to [61.7,3,11.7] 0t7z-lbb2-314-s72f-bu9e-@kohk"
+   ]
+  },
+  {
+   "name": "Schraube 2",
+   "faces": [
+    "schrauben hole [0,1,0] from [58.3,-4,38.3] to [61.7,3,41.7] 0t7z-c520-314-7qgd-vdmw-@hp67"
+   ]
+  },
+  {
+   "name": "Schraube 3",
+   "faces": [
+    "schrauben hole [0,1,0] from [76.3,-4,8.3] to [79.7,3,11.7] 0t7z-em1k-314-vdmw-7qgd-@hlg6"
+   ]
+  },
+  {
+   "name": "Schraube 4",
+   "faces": [
+    "schrauben hole [0,1,0] from [76.3,-4,38.3] to [79.7,3,41.7] 0t7z-nsam-314-bu9e-s72f-@l7bh"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Gewicht am Gelenk",
+   "faces": [
+    "auge flat [0,0,-1] from [38.51,-4.49,25.2] to [48.4,4.49,25.2] 0t7z-lpm3-61-@r5jx"
+   ],
+   "force": [0,0,"65 N"]
+  },
+  {
+   "name": "Hebel der Tür",
+   "faces": [
+    "bolzen hole [0,0,-1] from [40.75,-2.25,25.2] to [45.25,2.25,50] 0t7z-lpm3-314-@zuhf"
+   ],
+   "force": [0,"75 N",0]
+  }
+ ]
+}

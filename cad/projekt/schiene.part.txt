@@ -1,0 +1,26 @@
+partdown 3
+part "Rahmenschiene" {
+  material "PETG"
+  color "#1c1c1e"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param laenge = 130 mm in 60..165 mm "Länge"
+  param kern = 24 mm in 22..28 mm "Kernbreite"
+  param falz = 10 mm in 8..12 mm "Auflage der Scheibe"
+  param lippe = 6 mm in 4..8 mm "Dicke der Lippe"
+  let breit = kern + falz
+  // Der Kern trägt, die zwei Lippen halten die Scheiben von außen.
+  sketch profil on xy { umriss = polygon([[8 mm, 0], [breit, 0], [breit, lippe], [kern, lippe], [kern, kern], [lippe, kern], [lippe, breit], [0, breit], [0, 8 mm]]) }
+  schiene = extrude(profil, laenge)
+  // Die Gewindestange zieht alle Segmente einer Kante zusammen.
+  stangenloch = hole(schiene.top, at: [12 mm, 18 mm], d: 4.5 mm)
+  // Ein Zylinderstift 4 x 16 richtet jeden Stoß aus.
+  stift_oben = hole(schiene.top, at: [19.5 mm, 19.5 mm], d: 4.3 mm, depth: 8.5 mm)
+  stift_unten = hole(schiene.bottom, at: [19.5 mm, -19.5 mm], d: 4.3 mm, depth: 8.5 mm)
+  // Hier greifen die Schrauben der Scheibenklammern.
+  schraube_a = hole(schiene.side(umriss.edge[3]), at: [kern, 17 mm, laenge / 2 + 6 mm], d: 2.6 mm, depth: 8.5 mm)
+  schraube_b = hole(schiene.side(umriss.edge[4]), at: [17 mm, kern, laenge / 2 - 6 mm], d: 2.6 mm, depth: 8.5 mm)
+  frame print_bed = place(schiene.bottom, at: [0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

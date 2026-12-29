@@ -1,0 +1,33 @@
+partdown 3
+part "Spulenhalter" {
+  material "PETG"
+  color "#1c1c1e"
+  made by print(walls: 5, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+
+  param spule_d = 200 mm in 150..204 mm "Spule Durchmesser"
+  param spule_b = 70 mm in 40..75 mm "Spule Breite"
+  param bohrung = 53 mm in 50..60 mm "Spule Loch"
+  param luft_oben = 12 mm in 10..30 mm "Luft zwischen Spule und Dach"
+  param dorn_d = 42 mm in 36..44 mm "Dorn Durchmesser"
+  let dorn_z = -(luft_oben + spule_d / 2) + (bohrung - dorn_d) / 2
+  let bett_x = dorn_d / 2
+  // Arm hinter der Spule, Keil und Flansch am Dach, seitlich liegend gedruckt: So laufen die Schichten in Kraftrichtung.
+  sketch profil on yz(-bett_x) { winkel = polygon([[0, 0], [86 mm, 0], [86 mm, -12 mm], [26 mm, -70 mm], [26 mm, dorn_z - 26 mm], [0, dorn_z - 26 mm]]) }
+  winkel = extrude(profil, 60 mm)
+  // Der Dorn trägt die Spule. Oben rund, zur Druckplatte hin im 45-Grad-Winkel abgeflacht.
+  sketch dorn_plan on xz { dorn = circle(d: dorn_d, center: [0, dorn_z]) + (move(turn(ngon(8, across: dorn_d), 22.5 deg), [0, dorn_z]) & rect(dorn_d * 0.1464, dorn_d, center: [-dorn_d * 0.4268, dorn_z])) }
+  dorn = extrude(dorn_plan, spule_b + 8 mm)
+  // Der Bund steht nur oben 4 mm über und hält die Spule. So genügt beim Aufschieben wenig Anheben.
+  sketch bund_plan on xz(spule_b + 8 mm) { bund = circle(d: dorn_d, center: [0, dorn_z]) + (move(turn(ngon(8, across: dorn_d), 22.5 deg), [0, dorn_z]) & rect(dorn_d * 0.1464, dorn_d, center: [-dorn_d * 0.4268, dorn_z])) + circle(d: dorn_d, center: [0, dorn_z + 4 mm]) + (move(turn(ngon(8, across: dorn_d), 22.5 deg), [0, dorn_z + 4 mm]) & rect(dorn_d * 0.1464, dorn_d, center: [-dorn_d * 0.4268, dorn_z + 4 mm])) }
+  bund = extrude(bund_plan, 5 mm)
+  // Vier Schrauben M4 gehen von oben durch das Dach, die Muttern sitzen in Schächten von unten.
+  frame dach = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  schrauben = hole(dach, at: [[-4 mm, 34 mm], [26 mm, 34 mm], [-4 mm, 74 mm], [26 mm, 74 mm]], d: 4.5 mm)
+  frame unten = place(origin: [0, 0, -78 mm], z: [0, 0, -1], x: [1, 0, 0])
+  schacht = hole(unten, at: [[-4 mm, -34 mm], [26 mm, -34 mm], [-4 mm, -74 mm], [26 mm, -74 mm]], d: 13 mm, depth: 70 mm)
+  // Die Rundung am Dornansatz verteilt die Last, dort bleibt zur Spule 6 mm Platz.
+  ansatz = fillet(edges(dorn.sides, winkel, concave), 5 mm)
+  frame print_bed = place(winkel.bottom, at: [0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

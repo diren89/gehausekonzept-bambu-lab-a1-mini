@@ -1,0 +1,51 @@
+{
+ "title": "Zug an der Führung",
+ "format": "5.161",
+ "target": 3,
+ "body": "filamentfuehrung",
+ "inputs": [
+  "filamentfuehrung.tief"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d1fdqeux2166136261;axis=z;parts=01wp6,1,0 07pvu,1,0 0vdna,1,0 1nssh,28,2 2w6pj,1,1 4ae7q,1,0 4j34w,1,0 4kovb,1,0 5rywu,2,0 5zm57,36,0 78b6x,32,0 7ou3y,1,0 84og2,1,0 8qn12,1,0 8uk0c,1,0 bhn3c,2,0 ebdjl,4,0 etyrr,2,0 f4swk,12,0 fkk70,1,0 fkw3d,4,0 i0czq,2,0 jdlqq,1,0 k5s9u,8,0 ka9tj,1,0 nqaxp,1,0 o0hon,1,0 omoo3,2,0 p491b,24,0 p5fon,20,0 q7xa4,1,0 r8lk4,1,0 rfh0v,2,0 soo28,4,0 t5cfu,44,0 vfyqw,1,0 vj3sb,1,0 xdqrp,77,2 xg4k0,2,0 ywloe,1,1;1nssh:contact=-23,23,-4,-4,4,4 -33,33,-25.5,18.5,-18.5,25.5 -57,0,-15,-15,-10,-10;2w6pj:contact=-23,23,-23,-18 -33,33,-33,33 -57,0,-57,-12;xdqrp:contact=-23,23,-3.8,-3.8,3.8,3.8 -33,33,-25.8,18.2,-18.2,25.8 -57,0,-17,-17,0,0;ywloe:contact=-23,23,-23,23 -33,33,-33,33 -57,0,0,0;xdqrp:material=1018 steel;ywloe:material=Aluminium composite;filamentfuehrung.tief @ filamentfuehrung.tief:mm1:46 @ filamentfuehrung.tief=46;#=1035bl4",
+  "touches": "0=1;0:xdqrp=1;1=1;1:ywloe=1;2=0",
+  "strength": "formed=",
+  "answer": "source=d1fdqeux2166136261;axis=z;solid=2741238154;strength=1489530701;up=[0,0,1];asked=2297872564;seconds=10",
+  "edges": "z6z5ud=x 0~0 -12~-12 near min:-12 min:-12,y 0~0 -8~8 middle min:-8 max:8,z -46~-46 -57~-14 near min0:-46.34 max1:-34.52|trichter concave [-0.87,-0.25,0.43] from [-12,-11.74,-46.34] to [-6.92,3.94,-24.98] 0t7z-bt4j-53-90ty-@qcbw|trichter concave [-0.87,-0.25,0.43] from [-12,-9.76,-46.9] to [-4.38,3.79,-34.52] 0t7z-ahhc-109-cwmq-@e6ml"
+ },
+ "partBox": [
+  [-23,-33,-57],
+  [23,33,0]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": "60 s",
+ "temperature": "40 °C",
+ "clamps": [
+  {
+   "name": "Schrauben",
+   "faces": [
+    "schrauben hole [0,0,-1] from [-2.25,19.75,-10] to [2.25,24.25,0] 0t7z-o4ff-314-6bx4-@kohk",
+    "schrauben hole [0,0,-1] from [-2.25,-24.25,-10] to [2.25,-19.75,0] 0t7z-m3x4-314-go6l-@hp67"
+   ]
+  },
+  {
+   "name": "Dach",
+   "faces": [
+    "flansch flat [0,0,1] from [-23,-33,0] to [23,33,0] 0t7z-lpm3-97-@i4tg"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Ruck am Filament",
+   "faces": [
+    "steg flat [-1,0,0] from [-12,-8,-57] to [-12,8,-14] 0t7z-lpm3-69-@ibt8"
+   ],
+   "through": [0,0,"-46 mm"],
+   "force": ["50 N",0,0]
+  }
+ ]
+}

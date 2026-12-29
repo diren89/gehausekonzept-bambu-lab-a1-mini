@@ -1,0 +1,25 @@
+partdown 3
+part "Hygrometer" {
+  material "ABS"
+  color "#f4f1ea"
+  bought
+  designation "Einbau-Thermo-Hygrometer rund, Einbauloch 46 mm"
+  mass 30 g
+  // rough: Maße der üblichen Bauform, vor dem Druck am gekauften Gerät nachmessen.
+  sketch koerper_plan on xy { koerper = circle(d: 45 mm) }
+  koerper = extrude(koerper_plan, 20 mm)
+  sketch ring_plan on xy { ring = circle(d: 53 mm) }
+  ring = extrude(ring_plan, 3.5 mm, down: true)
+  rand = fillet(edges(ring.end, ring.sides), 1.5 mm)
+  sketch glas_plan on ring.end { glas = circle(d: 45 mm) }
+  glas = cut(glas_plan, depth: 1 mm)
+  // Skala und Zeiger.
+  sketch skala_plan on glas.floor {
+    striche = spin(rect(1 mm, 5 mm, center: [0, 18 mm]), count: 9, step: 30 deg)
+    zeiger = turn(polygon([[-1.2 mm, -4 mm], [1.2 mm, -4 mm], [0.4 mm, 16 mm], [-0.4 mm, 16 mm]]), -25 deg)
+    nabe = circle(d: 5 mm)
+  }
+  skala = extrude(skala_plan, 0.6 mm)
+  color skala.end "#c4472b"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

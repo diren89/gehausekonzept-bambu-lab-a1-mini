@@ -1,0 +1,25 @@
+partdown 3
+part "Drucker (Platzhalter)" {
+  material "Aluminium and plastic" (density: 1000 kg/m3)
+  mass 5.2 kg
+  color "#c3c7c6"
+  bought
+  designation "vorhanden: A1 mini"
+  // rough: Vereinfachte Form, nur die Außenmaße 347 x 315 x 365 mm zählen. Bitte nachmessen.
+  sketch sockel_plan on xy(6 mm) { sockel = rect(347 mm, 315 mm, corner: 24 mm) - rect(190 mm, 330 mm, center: [28 mm, 0]) + rect(347 mm, 90 mm) + rect(347 mm, 40 mm, center: [0, -110 mm]) + rect(347 mm, 40 mm, center: [0, 110 mm]) }
+  sockel = extrude(sockel_plan, 44 mm)
+  sketch fuesse_plan on xy { fuesse = repeat(circle(d: 26 mm), at: [[-150 mm, -95 mm], [150 mm, -95 mm], [-150 mm, 95 mm], [150 mm, 95 mm]]) }
+  fuesse = extrude(fuesse_plan, 8 mm)
+  sketch saeule_plan on sockel.top { saeule = rect(56 mm, 62 mm, center: [-143 mm, 20 mm], corner: 10 mm) }
+  saeule = extrude(saeule_plan, 315 mm)
+  sketch arm_plan on yz(-120 mm) { arm = rect(40 mm, 40 mm, center: [20 mm, 250 mm], corner: 6 mm) }
+  arm = extrude(arm_plan, 280 mm)
+  sketch kopf_plan on yz(5 mm) { kopf = polygon([[-50 mm, 192 mm], [-14 mm, 192 mm], [2 mm, 205 mm], [2 mm, 285 mm], [-50 mm, 285 mm]], corner: 6 mm) }
+  kopf = extrude(kopf_plan, 56 mm)
+  sketch duese_plan on xy(180 mm) { duese = circle(d: 8 mm, center: [33 mm, -30 mm]) }
+  duese = extrude(duese_plan, 14 mm)
+  sketch schirm_plan on sockel.front { schirm = rect(70 mm, 30 mm, center: [120 mm, 28 mm], corner: 4 mm) }
+  schirm = extrude(schirm_plan, 0.1 mm)
+  color schirm.end "#3b4a4d"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

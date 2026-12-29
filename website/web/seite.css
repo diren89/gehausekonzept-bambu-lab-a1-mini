@@ -1,0 +1,75 @@
+/* Eigene Klassen ohne odsv-Präfix, Werte nur aus den ODSV-Tokens. */
+html { scroll-padding-top: 96px; scroll-behavior: smooth; }
+.gigant, .gross-titel { margin: 0; font-family: var(--odsv-font-family-display); font-weight: var(--odsv-font-weight-semibold); letter-spacing: -.035em; line-height: 1.02; color: var(--odsv-color-text-primary); text-wrap: balance; }
+.gigant { font-size: clamp(2.875rem, 7.4vw, 7.5rem); }
+.gross-titel { font-size: clamp(2.5rem, 5.6vw, 5.25rem); }
+.kopf { display: grid; gap: var(--odsv-space-4); padding-block: clamp(96px, 18vh, 200px) var(--odsv-space-10); }
+.kopf .odsv-sub, .spruch .odsv-sub, .hero-text .odsv-sub { margin: 0; font-size: clamp(1.125rem, 1.6vw, 1.5rem); max-width: none; text-wrap: balance; }
+.odsv-center { text-align: center; justify-items: center; }
+.buehne { position: relative; }
+.buehne canvas, .gross canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; transition: opacity .5s; }
+.bereit > .poster { opacity: 0; }
+
+/* Auftakt: bleibt stehen, während die Kamera heranfährt. Das Produkt liegt vor der Schrift. */
+.hero { height: 210vh; margin-top: -96px; }
+.hero-bild { position: sticky; top: 0; height: 100vh; min-height: 560px; overflow: hidden; display: flex; flex-direction: column; }
+.hero-text { display: grid; gap: var(--odsv-space-4); padding: clamp(104px, 15vh, 160px) var(--odsv-space-5) 0; }
+.hero-text .odsv-cluster { position: relative; z-index: 2; margin-top: var(--odsv-space-2); }
+.hero .buehne { flex: 1; min-height: 0; pointer-events: none; }
+
+.manifest { padding-block: clamp(120px, 26vh, 280px); }
+.manifest-text { margin: 0; max-width: 21em; margin-inline: auto; font-family: var(--odsv-font-family-display); font-size: clamp(1.875rem, 4.2vw, 3.75rem); font-weight: var(--odsv-font-weight-semibold); line-height: 1.16; letter-spacing: -.025em; color: var(--odsv-color-text-primary); text-wrap: pretty; }
+
+.hero canvas, .gross canvas, .ende canvas { -webkit-mask-image: linear-gradient(#000 93%, transparent); mask-image: linear-gradient(#000 93%, transparent); }
+
+/* Film: eine Bühne in voller Größe, sechs Einstellungen, die Kamera folgt dem Scrollen */
+.film-bild { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.film-text { position: relative; z-index: 1; margin-top: -100vh; pointer-events: none; }
+.szene { height: 190vh; }
+.szene:last-child { height: 280vh; }
+.spruch { position: sticky; top: 0; height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: var(--odsv-space-5); padding: 112px clamp(20px, 6vw, 112px) clamp(40px, 9vh, 96px); }
+.spruch .gigant { font-size: clamp(2.875rem, 6.2vw, 6.25rem); }
+.links .spruch > *, .rechts .spruch > * { max-width: min(46%, 38rem); }
+.links .gigant, .rechts .gigant { max-width: 47%; }
+.rechts .spruch > * { margin-left: 54%; margin-right: 0; }
+.unten .spruch { justify-content: flex-end; align-items: center; text-align: center; background: linear-gradient(to top, var(--odsv-color-bg-base) 14%, transparent 42%); }
+.links .spruch { background: linear-gradient(to right, var(--odsv-color-bg-base) 8%, transparent 50%); }
+.rechts .spruch { background: linear-gradient(to left, var(--odsv-color-bg-base) 16%, transparent 52%); }
+.oben .gigant { font-size: clamp(2.875rem, 5.4vw, 5.5rem); }
+.oben .spruch { justify-content: flex-start; align-items: center; text-align: center; }
+@media (max-width: 899px) {
+  .spruch, .oben .spruch, .rechts .spruch, .links .spruch { justify-content: flex-end; align-items: flex-start; text-align: left; gap: var(--odsv-space-3); background: linear-gradient(to top, var(--odsv-color-bg-base) 22%, transparent 56%); }
+  .links .spruch > *, .rechts .spruch > * { max-width: none; margin-left: 0; }
+}
+
+.gross { position: relative; height: min(86vh, 960px); min-height: 460px; cursor: grab; overflow: hidden; }
+.gross:active { cursor: grabbing; }
+.gross:focus-visible { outline: 2px solid var(--odsv-color-text-primary); outline-offset: -4px; }
+.gross canvas { touch-action: pan-y; }
+.gross .odsv-stage__controls { right: clamp(16px, 5vw, 64px); }
+.teil { position: absolute; left: var(--odsv-space-5); top: var(--odsv-space-2); right: var(--odsv-space-5); z-index: 2; margin: 0; pointer-events: none; text-align: center; color: var(--odsv-color-text-primary); font-size: clamp(1.125rem, 1.6vw, 1.5rem); }
+.leiste { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--odsv-space-3); margin-block: var(--odsv-space-5) var(--odsv-space-4); }
+
+.stoff { padding-bottom: clamp(64px, 12vh, 140px); }
+.bedarf { margin: 0 0 clamp(64px, 12vh, 140px); }
+.bedarf div { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--odsv-space-3) var(--odsv-space-8); align-items: end; padding-block: clamp(28px, 6vh, 64px); border-top: var(--odsv-border-width-hairline) solid var(--odsv-color-border-strong); }
+.bedarf dt { font-family: var(--odsv-font-family-display); font-size: clamp(5rem, 13.5vw, 12.5rem); font-weight: var(--odsv-font-weight-semibold); line-height: .86; white-space: nowrap; letter-spacing: -.055em; color: var(--odsv-color-text-primary); }
+.bedarf dd { margin: 0; font-size: clamp(1.125rem, 1.7vw, 1.5rem); line-height: 1.4; color: var(--odsv-color-text-secondary); text-wrap: pretty; }
+.bedarf b { font-weight: var(--odsv-font-weight-semibold); color: var(--odsv-color-text-primary); }
+@media (max-width: 699px) { .bedarf div { grid-template-columns: minmax(0, 1fr); } }
+
+.paket { display: grid; justify-items: center; gap: var(--odsv-space-2); margin-block: var(--odsv-space-10); text-align: center; }
+.paket p { margin: 0; }
+#meldung:empty { display: none; }
+.platte { height: 100%; display: flex; flex-direction: column; gap: var(--odsv-space-3); }
+.plan { width: 100%; height: 260px; margin-bottom: var(--odsv-space-3); overflow: visible; fill: none; stroke: var(--odsv-color-text-primary); }
+.plan * { stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+.platte .odsv-cluster { margin-top: auto; padding-top: var(--odsv-space-3); }
+.ende { position: relative; overflow: hidden; }
+.ende .buehne { height: clamp(300px, 52vh, 560px); }
+.schluss { position: relative; display: grid; gap: var(--odsv-space-5); justify-items: center; padding-block: clamp(96px, 16vh, 176px) 0; z-index: 1; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .poster { transition: none; } }
+.odsv-topbar .odsv-nav__link { color: var(--odsv-color-text-primary); }
+p { text-wrap: pretty; }
+.odsv-facts dt { font-size: var(--odsv-font-size-13); }

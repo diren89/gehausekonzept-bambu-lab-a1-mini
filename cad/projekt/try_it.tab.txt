@@ -1,0 +1,2034 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.161",
+ "physics": 8,
+ "result": "illustrated",
+ "about": "Druck und Luft nur dargestellt, Magnete, Tür und Spule simuliert, Bruch nicht. Temperatur grob geschätzt.",
+ "place": {
+  "like": "desk",
+  "wall": "stutzen.ymax + 160 mm",
+  "edge": "-330 mm"
+ },
+ "let": {
+  "breite_m": "(stutzen.xmin + stutzen.xmax) / 2",
+  "flaeche": "2 * (dach.xsize * dach.ysize + dach.xsize * seiten.zsize + dach.ysize * seiten.zsize)",
+  "heizung": "70 W",
+  "raum": "22 °C"
+ },
+ "design": {
+  "finish": {
+   "seiten": "glass",
+   "tuer.scheibe": "glass"
+  },
+  "standIns": {
+   "drucker": []
+  }
+ },
+ "joints": {
+  "tuer_schwenken": {
+   "sound": "plain",
+   "friction": "0.03 N·m"
+  },
+  "bett_fahren": {
+   "sound": "motor"
+  },
+  "spule_drehen": {
+   "friction": "0.05 N·m"
+  }
+ },
+ "props": {
+  "drucker_sockel": {
+   "at": [
+    "drucker.xmin + 173.5 mm",
+    "drucker.ymin + 157.5 mm",
+    "drucker.zmin"
+   ],
+   "fixed": true,
+   "material": "ABS",
+   "shapes": [
+    {
+     "box": [
+      "347 mm",
+      "315 mm",
+      "42 mm"
+     ],
+     "at": [
+      "0 mm",
+      "0 mm",
+      "27 mm"
+     ],
+     "color": "#ecebe6",
+     "round": "16 mm",
+     "ghost": true
+    },
+    {
+     "box": [
+      "347 mm",
+      "110 mm",
+      "12 mm"
+     ],
+     "at": [
+      "0 mm",
+      "0 mm",
+      "48 mm"
+     ],
+     "color": "#ecebe6",
+     "round": "6 mm",
+     "ghost": true
+    },
+    {
+     "box": [
+      "58 mm",
+      "64 mm",
+      "316 mm"
+     ],
+     "at": [
+      "-143 mm",
+      "20 mm",
+      "206 mm"
+     ],
+     "color": "#ecebe6",
+     "round": "12 mm",
+     "ghost": true
+    },
+    {
+     "box": [
+      "14 mm",
+      "66 mm",
+      "250 mm"
+     ],
+     "at": [
+      "-120 mm",
+      "20 mm",
+      "215 mm"
+     ],
+     "color": "#9aa1a6",
+     "round": "3 mm",
+     "ghost": true
+    },
+    {
+     "box": [
+      "74 mm",
+      "40 mm",
+      "44 mm"
+     ],
+     "at": [
+      "125 mm",
+      "-140 mm",
+      "42 mm"
+     ],
+     "color": "#2f3a3e",
+     "round": "6 mm",
+     "ghost": true
+    },
+    {
+     "box": [
+      "58 mm",
+      "2 mm",
+      "30 mm"
+     ],
+     "at": [
+      "125 mm",
+      "-161 mm",
+      "42 mm"
+     ],
+     "color": "#5fd0b5",
+     "round": "1 mm",
+     "finish": "glow",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "26 mm",
+      "10 mm"
+     ],
+     "at": [
+      "-140 mm",
+      "-120 mm",
+      "5 mm"
+     ],
+     "color": "#9aa1a6",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "26 mm",
+      "10 mm"
+     ],
+     "at": [
+      "-140 mm",
+      "120 mm",
+      "5 mm"
+     ],
+     "color": "#9aa1a6",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "26 mm",
+      "10 mm"
+     ],
+     "at": [
+      "140 mm",
+      "-120 mm",
+      "5 mm"
+     ],
+     "color": "#9aa1a6",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "26 mm",
+      "10 mm"
+     ],
+     "at": [
+      "140 mm",
+      "120 mm",
+      "5 mm"
+     ],
+     "color": "#9aa1a6",
+     "ghost": true
+    }
+   ]
+  },
+  "arm": {
+   "at": [
+    "drucker.xmin + 173.5 mm",
+    "drucker.ymin + 157.5 mm",
+    "drucker.zmin"
+   ],
+   "fixed": true,
+   "material": "ABS",
+   "shapes": [
+    {
+     "box": [
+      "296 mm",
+      "30 mm",
+      "34 mm"
+     ],
+     "at": [
+      "10 mm",
+      "42 mm",
+      "140 mm"
+     ],
+     "color": "#9aa1a6",
+     "round": "6 mm",
+     "ghost": true
+    },
+    {
+     "box": [
+      "60 mm",
+      "70 mm",
+      "60 mm"
+     ],
+     "at": [
+      "-138 mm",
+      "40 mm",
+      "140 mm"
+     ],
+     "color": "#ecebe6",
+     "round": "8 mm",
+     "ghost": true
+    }
+   ]
+  },
+  "kopf": {
+   "at": [
+    "drucker.xmin + 173.5 mm",
+    "drucker.ymin + 157.5 mm",
+    "drucker.zmin"
+   ],
+   "fixed": true,
+   "material": "ABS",
+   "shapes": [
+    {
+     "box": [
+      "54 mm",
+      "50 mm",
+      "74 mm"
+     ],
+     "at": [
+      "28 mm",
+      "12 mm",
+      "128 mm"
+     ],
+     "color": "#ecebe6",
+     "round": "9 mm",
+     "ghost": true
+    },
+    {
+     "box": [
+      "34 mm",
+      "2 mm",
+      "34 mm"
+     ],
+     "at": [
+      "28 mm",
+      "-14 mm",
+      "136 mm"
+     ],
+     "color": "#1f6f78",
+     "round": "1 mm",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "18 mm",
+      "12 mm"
+     ],
+     "at": [
+      "28 mm",
+      0,
+      "87 mm"
+     ],
+     "color": "#9aa1a6",
+     "ghost": true
+    },
+    {
+     "lathe": [
+      [
+       0,
+       0
+      ],
+      [
+       "1 mm",
+       0
+      ],
+      [
+       "5 mm",
+       "8 mm"
+      ],
+      [
+       "5 mm",
+       "16 mm"
+      ]
+     ],
+     "at": [
+      "28 mm",
+      0,
+      "66 mm"
+     ],
+     "material": "Brass",
+     "ghost": true
+    }
+   ]
+  },
+  "vase": {
+   "at": [
+    "bett",
+    0,
+    0,
+    "bett.zsize + 0.5 mm"
+   ],
+   "scale": [
+    1,
+    1,
+    0.04
+   ],
+   "material": "PLA",
+   "mass": "45 g",
+   "color": "#ee7b30",
+   "shapes": [
+    {
+     "lathe": [
+      [
+       0,
+       0
+      ],
+      [
+       "27 mm",
+       0
+      ],
+      [
+       "40 mm",
+       "24 mm"
+      ],
+      [
+       "34 mm",
+       "52 mm"
+      ],
+      [
+       "21 mm",
+       "76 mm"
+      ],
+      [
+       "20 mm",
+       "86 mm"
+      ],
+      [
+       "29 mm",
+       "104 mm"
+      ]
+     ],
+     "wall": "2 mm"
+    }
+   ]
+  },
+  "dampf": {
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "opacity": 0.5,
+   "shapes": [
+    {
+     "tube": [
+      [
+       "278 mm",
+       "290 mm",
+       "190 mm"
+      ],
+      [
+       "262 mm",
+       "330 mm",
+       "300 mm"
+      ],
+      [
+       "250 mm",
+       "450 mm",
+       "420 mm"
+      ],
+      [
+       "breite_m",
+       "rueckwand.ymin",
+       "stutzen.zmin + 60 mm"
+      ]
+     ],
+     "d": [
+      "12 mm",
+      "36 mm",
+      "56 mm",
+      "80 mm"
+     ],
+     "flow": "250 mm/s",
+     "color": "#b9cbd4",
+     "opacity": 0.35,
+     "ghost": true
+    }
+   ]
+  },
+  "schlauch": {
+   "fixed": true,
+   "material": "Aluminum",
+   "shapes": [
+    {
+     "tube": [
+      [
+       "breite_m",
+       "stutzen.ymax - 25 mm",
+       "stutzen.zmin + 60 mm"
+      ],
+      [
+       "breite_m",
+       "stutzen.ymax + 30 mm",
+       "stutzen.zmin + 62 mm"
+      ],
+      [
+       "breite_m + 60 mm",
+       "stutzen.ymax + 85 mm",
+       "stutzen.zmin + 110 mm"
+      ],
+      [
+       "breite_m + 230 mm",
+       "stutzen.ymax + 90 mm",
+       "stutzen.zmin + 280 mm"
+      ],
+      [
+       "breite_m + 300 mm",
+       "stutzen.ymax + 90 mm",
+       "stutzen.zmin + 620 mm"
+      ]
+     ],
+     "d": "102 mm",
+     "color": "#c9ccce",
+     "ghost": true
+    }
+   ]
+  },
+  "ersatzspule": {
+   "at": [
+    "seiten.xmax + 150 mm",
+    "330 mm",
+    "all.zmin"
+   ],
+   "material": "PLA",
+   "mass": "1 kg",
+   "shapes": [
+    {
+     "cylinder": [
+      "160 mm",
+      "4 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "2 mm"
+     ],
+     "color": "#4d565b"
+    },
+    {
+     "cylinder": [
+      "140 mm",
+      "50 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "29 mm"
+     ],
+     "color": "#ee7b30"
+    },
+    {
+     "cylinder": [
+      "160 mm",
+      "4 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "56 mm"
+     ],
+     "color": "#4d565b"
+    }
+   ]
+  },
+  "tasse": {
+   "model": "mug",
+   "at": [
+    "seiten.xmax + 110 mm",
+    "150 mm",
+    "all.zmin"
+   ]
+  },
+  "pflanze": {
+   "model": "plant",
+   "at": [
+    "seiten.xmin - 170 mm",
+    "260 mm",
+    "all.zmin"
+   ]
+  },
+  "ptfe": {
+   "opacity": 0,
+   "material": "PTFE",
+   "shapes": [
+    {
+     "tube": [
+      [
+       "filamentfuehrung.xmax - 9 mm",
+       "filamentfuehrung.ymin + 37 mm",
+       "filamentfuehrung.zmin + 4 mm"
+      ],
+      [
+       "390 mm",
+       "225 mm",
+       "465 mm"
+      ],
+      [
+       "385 mm",
+       "275 mm",
+       "340 mm"
+      ],
+      [
+       "310 mm",
+       "300 mm",
+       "235 mm"
+      ],
+      [
+       "278 mm",
+       "307 mm",
+       "150 mm"
+      ]
+     ],
+     "d": "4 mm",
+     "color": "#f4f4f0",
+     "ghost": true
+    }
+   ]
+  }
+ },
+ "grips": {
+  "tuer.griff": {
+   "kind": "wrap",
+   "at": [
+    0,
+    "-26 mm",
+    0
+   ],
+   "from": [
+    0,
+    -1,
+    0
+   ],
+   "thumb": [
+    0,
+    0,
+    1
+   ]
+  },
+  "vase": {
+   "kind": "wrap",
+   "at": [
+    0,
+    0,
+    "62 mm"
+   ],
+   "from": [
+    0,
+    -1,
+    0
+   ],
+   "thumb": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   "26 deg",
+   "10 deg"
+  ],
+  "at": [
+   "280 mm",
+   "190 mm",
+   "240 mm"
+  ],
+  "span": "1300 mm"
+ },
+ "scenes": [
+  {
+   "title": "Vase drucken",
+   "duration": "16 s",
+   "expect": [
+    "vase on floor",
+    "design stays upright"
+   ],
+   "inputs": [
+    "480 mm <= seiten.xmax - seiten.xmin <= 540 mm",
+    "tuer.griff.ysize < 45 mm"
+   ],
+   "steps": [
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "drucker",
+     "opacity": 0
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.7 s",
+     "drive": "bett_fahren",
+     "to": "-38 mm",
+     "hand": false,
+     "hold": "999 s"
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.7 s",
+     "change": "kopf",
+     "shift": [
+      "17 mm",
+      0,
+      "8.66667 mm"
+     ]
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.7 s",
+     "change": "arm",
+     "shift": [
+      0,
+      0,
+      "8.66667 mm"
+     ]
+    },
+    {
+     "t": "0.9 s",
+     "for": "0.7 s",
+     "drive": "bett_fahren",
+     "to": "38 mm",
+     "hand": false,
+     "hold": "999 s"
+    },
+    {
+     "t": "0.9 s",
+     "for": "0.7 s",
+     "change": "kopf",
+     "shift": [
+      "-17 mm",
+      0,
+      "17.3333 mm"
+     ]
+    },
+    {
+     "t": "0.9 s",
+     "for": "0.7 s",
+     "change": "arm",
+     "shift": [
+      0,
+      0,
+      "17.3333 mm"
+     ]
+    },
+    {
+     "t": "1.6 s",
+     "for": "0.7 s",
+     "drive": "bett_fahren",
+     "to": "-38 mm",
+     "hand": false,
+     "hold": "999 s"
+    },
+    {
+     "t": "1.6 s",
+     "for": "0.7 s",
+     "change": "kopf",
+     "shift": [
+      "17 mm",
+      0,
+      "26 mm"
+     ]
+    },
+    {
+     "t": "1.6 s",
+     "for": "0.7 s",
+     "change": "arm",
+     "shift": [
+      0,
+      0,
+      "26 mm"
+     ]
+    },
+    {
+     "t": "2.3 s",
+     "for": "0.7 s",
+     "drive": "bett_fahren",
+     "to": "38 mm",
+     "hand": false,
+     "hold": "999 s"
+    },
+    {
+     "t": "2.3 s",
+     "for": "0.7 s",
+     "change": "kopf",
+     "shift": [
+      "-17 mm",
+      0,
+      "34.6667 mm"
+     ]
+    },
+    {
+     "t": "2.3 s",
+     "for": "0.7 s",
+     "change": "arm",
+     "shift": [
+      0,
+      0,
+      "34.6667 mm"
+     ]
+    },
+    {
+     "t": "3 s",
+     "for": "0.7 s",
+     "drive": "bett_fahren",
+     "to": "-38 mm",
+     "hand": false,
+     "hold": "999 s"
+    },
+    {
+     "t": "3 s",
+     "for": "0.7 s",
+     "change": "kopf",
+     "shift": [
+      "17 mm",
+      0,
+      "43.3333 mm"
+     ]
+    },
+    {
+     "t": "3 s",
+     "for": "0.7 s",
+     "change": "arm",
+     "shift": [
+      0,
+      0,
+      "43.3333 mm"
+     ]
+    },
+    {
+     "t": "3.7 s",
+     "for": "0.7 s",
+     "drive": "bett_fahren",
+     "to": "38 mm",
+     "hand": false,
+     "hold": "999 s"
+    },
+    {
+     "t": "3.7 s",
+     "for": "0.7 s",
+     "change": "kopf",
+     "shift": [
+      "-17 mm",
+      0,
+      "52 mm"
+     ]
+    },
+    {
+     "t": "3.7 s",
+     "for": "0.7 s",
+     "change": "arm",
+     "shift": [
+      0,
+      0,
+      "52 mm"
+     ]
+    },
+    {
+     "t": "4.4 s",
+     "for": "0.7 s",
+     "drive": "bett_fahren",
+     "to": "-38 mm",
+     "hand": false,
+     "hold": "999 s"
+    },
+    {
+     "t": "4.4 s",
+     "for": "0.7 s",
+     "change": "kopf",
+     "shift": [
+      "17 mm",
+      0,
+      "60.6667 mm"
+     ]
+    },
+    {
+     "t": "4.4 s",
+     "for": "0.7 s",
+     "change": "arm",
+     "shift": [
+      0,
+      0,
+      "60.6667 mm"
+     ]
+    },
+    {
+     "t": "5.1 s",
+     "for": "0.7 s",
+     "drive": "bett_fahren",
+     "to": "38 mm",
+     "hand": false,
+     "hold": "999 s"
+    },
+    {
+     "t": "5.1 s",
+     "for": "0.7 s",
+     "change": "kopf",
+     "shift": [
+      "-17 mm",
+      0,
+      "69.3333 mm"
+     ]
+    },
+    {
+     "t": "5.1 s",
+     "for": "0.7 s",
+     "change": "arm",
+     "shift": [
+      0,
+      0,
+      "69.3333 mm"
+     ]
+    },
+    {
+     "t": "5.8 s",
+     "for": "0.7 s",
+     "drive": "bett_fahren",
+     "to": "-38 mm",
+     "hand": false,
+     "hold": "999 s"
+    },
+    {
+     "t": "5.8 s",
+     "for": "0.7 s",
+     "change": "kopf",
+     "shift": [
+      "17 mm",
+      0,
+      "78 mm"
+     ]
+    },
+    {
+     "t": "5.8 s",
+     "for": "0.7 s",
+     "change": "arm",
+     "shift": [
+      0,
+      0,
+      "78 mm"
+     ]
+    },
+    {
+     "t": "6.5 s",
+     "for": "0.7 s",
+     "drive": "bett_fahren",
+     "to": "38 mm",
+     "hand": false,
+     "hold": "999 s"
+    },
+    {
+     "t": "6.5 s",
+     "for": "0.7 s",
+     "change": "kopf",
+     "shift": [
+      "-17 mm",
+      0,
+      "86.6667 mm"
+     ]
+    },
+    {
+     "t": "6.5 s",
+     "for": "0.7 s",
+     "change": "arm",
+     "shift": [
+      0,
+      0,
+      "86.6667 mm"
+     ]
+    },
+    {
+     "t": "7.2 s",
+     "for": "0.7 s",
+     "drive": "bett_fahren",
+     "to": "-38 mm",
+     "hand": false,
+     "hold": "999 s"
+    },
+    {
+     "t": "7.2 s",
+     "for": "0.7 s",
+     "change": "kopf",
+     "shift": [
+      "17 mm",
+      0,
+      "95.3333 mm"
+     ]
+    },
+    {
+     "t": "7.2 s",
+     "for": "0.7 s",
+     "change": "arm",
+     "shift": [
+      0,
+      0,
+      "95.3333 mm"
+     ]
+    },
+    {
+     "t": "7.9 s",
+     "for": "0.7 s",
+     "drive": "bett_fahren",
+     "to": "-88 mm",
+     "hand": false,
+     "hold": "999 s"
+    },
+    {
+     "t": "7.9 s",
+     "for": "0.7 s",
+     "change": "kopf",
+     "shift": [
+      "-17 mm",
+      0,
+      "104 mm"
+     ]
+    },
+    {
+     "t": "7.9 s",
+     "for": "0.7 s",
+     "change": "arm",
+     "shift": [
+      0,
+      0,
+      "104 mm"
+     ]
+    },
+    {
+     "t": "0.2 s",
+     "for": "8.4 s",
+     "change": "vase",
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "t": "8.6 s",
+     "for": "0.7 s",
+     "change": "dampf",
+     "opacity": 0
+    },
+    {
+     "t": "8.6 s",
+     "for": "0.8 s",
+     "change": "kopf",
+     "shift": [
+      "-17 mm",
+      0,
+      "150 mm"
+     ]
+    },
+    {
+     "t": "8.6 s",
+     "for": "0.8 s",
+     "change": "arm",
+     "shift": [
+      0,
+      0,
+      "150 mm"
+     ]
+    },
+    {
+     "t": "9.6 s",
+     "for": "1.6 s",
+     "drive": "tuer_schwenken",
+     "to": "108 deg",
+     "grip": "tuer.griff",
+     "button": "Tür öffnen"
+    },
+    {
+     "t": "12.4 s",
+     "for": "2 s",
+     "carry": "vase",
+     "to": [
+      "390 mm",
+      "-90 mm",
+      "all.zmin + 2 mm"
+     ],
+     "lift": "25 mm",
+     "button": "Vase herausnehmen"
+    }
+   ]
+  },
+  {
+   "title": "Abluft regeln",
+   "duration": "18.5 s",
+   "expect": [
+    "vase on bett",
+    "design stays upright"
+   ],
+   "camera": {
+    "from": [
+     "52 deg",
+     "10 deg"
+    ],
+    "at": [
+     "250 mm",
+     "330 mm",
+     "330 mm"
+    ],
+    "span": "1150 mm"
+   },
+   "sliders": [
+    {
+     "name": "Abluft",
+     "id": "q",
+     "range": [
+      0,
+      "80 m3/h"
+     ],
+     "value": "40 m3/h",
+     "step": "5 m3/h",
+     "shownAs": "flow (m3/h)"
+    }
+   ],
+   "let": {
+    "innen": "raum + heizung / (3.8 W/m2/K * flaeche + 1.2 kg/m3 * 1005 J/kg/K * q)"
+   },
+   "readouts": [
+    {
+     "name": "Innenraum, geschätzt",
+     "text": "{innen as temperature (°C)}"
+    }
+   ],
+   "electronics": {
+    "outputs": [
+     {
+      "change": "dampf",
+      "opacity": "min(1, q / (40 m3/h)) * 0.6"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "drucker",
+     "opacity": 0
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.7 s",
+     "drive": "bett_fahren",
+     "to": "-38 mm",
+     "hand": false,
+     "hold": "999 s"
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.7 s",
+     "change": "kopf",
+     "shift": [
+      "17 mm",
+      0,
+      "4.33333 mm"
+     ]
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.7 s",
+     "change": "arm",
+     "shift": [
+      0,
+      0,
+      "4.33333 mm"
+     ]
+    },
+    {
+     "t": "0.9 s",
+     "for": "0.7 s",
+     "drive": "bett_fahren",
+     "to": "38 mm",
+     "hand": false,
+     "hold": "999 s"
+    },
+    {
+     "t": "0.9 s",
+     "for": "0.7 s",
+     "change": "kopf",
+     "shift": [
+      "-17 mm",
+      0,
+      "8.66667 mm"
+     ]
+    },
+    {
+     "t": "0.9 s",
+     "for": "0.7 s",
+     "change": "arm",
+     "shift": [
+      0,
+      0,
+      "8.66667 mm"
+     ]
+    },
+    {
+     "t": "1.6 s",
+     "for": "0.7 s",
+     "drive": "bett_fahren",
+     "to": "-38 mm",
+     "hand": false,
+     "hold": "999 s"
+    },
+    {
+     "t": "1.6 s",
+     "for": "0.7 s",
+     "change": "kopf",
+     "shift": [
+      "17 mm",
+      0,
+      "13 mm"
+     ]
+    },
+    {
+     "t": "1.6 s",
+     "for": "0.7 s",
+     "change": "arm",
+     "shift": [
+      0,
+      0,
+      "13 mm"
+     ]
+    },
+    {
+     "t": "2.3 s",
+     "for": "0.7 s",
+     "drive": "bett_fahren",
+     "to": "38 mm",
+     "hand": false,
+     "hold": "999 s"
+    },
+    {
+     "t": "2.3 s",
+     "for": "0.7 s",
+     "change": "kopf",
+     "shift": [
+      "-17 mm",
+      0,
+      "17.3333 mm"
+     ]
+    },
+    {
+     "t": "2.3 s",
+     "for": "0.7 s",
+     "change": "arm",
+     "shift": [
+      0,
+      0,
+      "17.3333 mm"
+     ]
+    },
+    {
+     "t": "3 s",
+     "for": "0.7 s",
+     "drive": "bett_fahren",
+     "to": "-38 mm",
+     "hand": false,
+     "hold": "999 s"
+    },
+    {
+     "t": "3 s",
+     "for": "0.7 s",
+     "change": "kopf",
+     "shift": [
+      "17 mm",
+      0,
+      "21.6667 mm"
+     ]
+    },
+    {
+     "t": "3 s",
+     "for": "0.7 s",
+     "change": "arm",
+     "shift": [
+      0,
+      0,
+      "21.6667 mm"
+     ]
+    },
+    {
+     "t": "3.7 s",
+     "for": "0.7 s",
+     "drive": "bett_fahren",
+     "to": "38 mm",
+     "hand": false,
+     "hold": "999 s"
+    },
+    {
+     "t": "3.7 s",
+     "for": "0.7 s",
+     "change": "kopf",
+     "shift": [
+      "-17 mm",
+      0,
+      "26 mm"
+     ]
+    },
+    {
+     "t": "3.7 s",
+     "for": "0.7 s",
+     "change": "arm",
+     "shift": [
+      0,
+      0,
+      "26 mm"
+     ]
+    },
+    {
+     "t": "4.4 s",
+     "for": "0.7 s",
+     "drive": "bett_fahren",
+     "to": "-38 mm",
+     "hand": false,
+     "hold": "999 s"
+    },
+    {
+     "t": "4.4 s",
+     "for": "0.7 s",
+     "change": "kopf",
+     "shift": [
+      "17 mm",
+      0,
+      "30.3333 mm"
+     ]
+    },
+    {
+     "t": "4.4 s",
+     "for": "0.7 s",
+     "change": "arm",
+     "shift": [
+      0,
+      0,
+      "30.3333 mm"
+     ]
+    },
+    {
+     "t": "5.1 s",
+     "for": "0.7 s",
+     "drive": "bett_fahren",
+     "to": "38 mm",
+     "hand": false,
+     "hold": "999 s"
+    },
+    {
+     "t": "5.1 s",
+     "for": "0.7 s",
+     "change": "kopf",
+     "shift": [
+      "-17 mm",
+      0,
+      "34.6667 mm"
+     ]
+    },
+    {
+     "t": "5.1 s",
+     "for": "0.7 s",
+     "change": "arm",
+     "shift": [
+      0,
+      0,
+      "34.6667 mm"
+     ]
+    },
+    {
+     "t": "5.8 s",
+     "for": "0.7 s",
+     "drive": "bett_fahren",
+     "to": "-38 mm",
+     "hand": false,
+     "hold": "999 s"
+    },
+    {
+     "t": "5.8 s",
+     "for": "0.7 s",
+     "change": "kopf",
+     "shift": [
+      "17 mm",
+      0,
+      "39 mm"
+     ]
+    },
+    {
+     "t": "5.8 s",
+     "for": "0.7 s",
+     "change": "arm",
+     "shift": [
+      0,
+      0,
+      "39 mm"
+     ]
+    },
+    {
+     "t": "6.5 s",
+     "for": "0.7 s",
+     "drive": "bett_fahren",
+     "to": "38 mm",
+     "hand": false,
+     "hold": "999 s"
+    },
+    {
+     "t": "6.5 s",
+     "for": "0.7 s",
+     "change": "kopf",
+     "shift": [
+      "-17 mm",
+      0,
+      "43.3333 mm"
+     ]
+    },
+    {
+     "t": "6.5 s",
+     "for": "0.7 s",
+     "change": "arm",
+     "shift": [
+      0,
+      0,
+      "43.3333 mm"
+     ]
+    },
+    {
+     "t": "7.2 s",
+     "for": "0.7 s",
+     "drive": "bett_fahren",
+     "to": "-38 mm",
+     "hand": false,
+     "hold": "999 s"
+    },
+    {
+     "t": "7.2 s",
+     "for": "0.7 s",
+     "change": "kopf",
+     "shift": [
+      "17 mm",
+      0,
+      "47.6667 mm"
+     ]
+    },
+    {
+     "t": "7.2 s",
+     "for": "0.7 s",
+     "change": "arm",
+     "shift": [
+      0,
+      0,
+      "47.6667 mm"
+     ]
+    },
+    {
+     "t": "7.9 s",
+     "for": "0.7 s",
+     "drive": "bett_fahren",
+     "to": "38 mm",
+     "hand": false,
+     "hold": "999 s"
+    },
+    {
+     "t": "7.9 s",
+     "for": "0.7 s",
+     "change": "kopf",
+     "shift": [
+      "-17 mm",
+      0,
+      "52 mm"
+     ]
+    },
+    {
+     "t": "7.9 s",
+     "for": "0.7 s",
+     "change": "arm",
+     "shift": [
+      0,
+      0,
+      "52 mm"
+     ]
+    },
+    {
+     "t": "8.6 s",
+     "for": "0.7 s",
+     "drive": "bett_fahren",
+     "to": "-38 mm",
+     "hand": false,
+     "hold": "999 s"
+    },
+    {
+     "t": "8.6 s",
+     "for": "0.7 s",
+     "change": "kopf",
+     "shift": [
+      "17 mm",
+      0,
+      "56.3333 mm"
+     ]
+    },
+    {
+     "t": "8.6 s",
+     "for": "0.7 s",
+     "change": "arm",
+     "shift": [
+      0,
+      0,
+      "56.3333 mm"
+     ]
+    },
+    {
+     "t": "9.3 s",
+     "for": "0.7 s",
+     "drive": "bett_fahren",
+     "to": "38 mm",
+     "hand": false,
+     "hold": "999 s"
+    },
+    {
+     "t": "9.3 s",
+     "for": "0.7 s",
+     "change": "kopf",
+     "shift": [
+      "-17 mm",
+      0,
+      "60.6667 mm"
+     ]
+    },
+    {
+     "t": "9.3 s",
+     "for": "0.7 s",
+     "change": "arm",
+     "shift": [
+      0,
+      0,
+      "60.6667 mm"
+     ]
+    },
+    {
+     "t": "10 s",
+     "for": "0.7 s",
+     "drive": "bett_fahren",
+     "to": "-38 mm",
+     "hand": false,
+     "hold": "999 s"
+    },
+    {
+     "t": "10 s",
+     "for": "0.7 s",
+     "change": "kopf",
+     "shift": [
+      "17 mm",
+      0,
+      "65 mm"
+     ]
+    },
+    {
+     "t": "10 s",
+     "for": "0.7 s",
+     "change": "arm",
+     "shift": [
+      0,
+      0,
+      "65 mm"
+     ]
+    },
+    {
+     "t": "10.7 s",
+     "for": "0.7 s",
+     "drive": "bett_fahren",
+     "to": "38 mm",
+     "hand": false,
+     "hold": "999 s"
+    },
+    {
+     "t": "10.7 s",
+     "for": "0.7 s",
+     "change": "kopf",
+     "shift": [
+      "-17 mm",
+      0,
+      "69.3333 mm"
+     ]
+    },
+    {
+     "t": "10.7 s",
+     "for": "0.7 s",
+     "change": "arm",
+     "shift": [
+      0,
+      0,
+      "69.3333 mm"
+     ]
+    },
+    {
+     "t": "11.4 s",
+     "for": "0.7 s",
+     "drive": "bett_fahren",
+     "to": "-38 mm",
+     "hand": false,
+     "hold": "999 s"
+    },
+    {
+     "t": "11.4 s",
+     "for": "0.7 s",
+     "change": "kopf",
+     "shift": [
+      "17 mm",
+      0,
+      "73.6667 mm"
+     ]
+    },
+    {
+     "t": "11.4 s",
+     "for": "0.7 s",
+     "change": "arm",
+     "shift": [
+      0,
+      0,
+      "73.6667 mm"
+     ]
+    },
+    {
+     "t": "12.1 s",
+     "for": "0.7 s",
+     "drive": "bett_fahren",
+     "to": "38 mm",
+     "hand": false,
+     "hold": "999 s"
+    },
+    {
+     "t": "12.1 s",
+     "for": "0.7 s",
+     "change": "kopf",
+     "shift": [
+      "-17 mm",
+      0,
+      "78 mm"
+     ]
+    },
+    {
+     "t": "12.1 s",
+     "for": "0.7 s",
+     "change": "arm",
+     "shift": [
+      0,
+      0,
+      "78 mm"
+     ]
+    },
+    {
+     "t": "12.8 s",
+     "for": "0.7 s",
+     "drive": "bett_fahren",
+     "to": "-38 mm",
+     "hand": false,
+     "hold": "999 s"
+    },
+    {
+     "t": "12.8 s",
+     "for": "0.7 s",
+     "change": "kopf",
+     "shift": [
+      "17 mm",
+      0,
+      "82.3333 mm"
+     ]
+    },
+    {
+     "t": "12.8 s",
+     "for": "0.7 s",
+     "change": "arm",
+     "shift": [
+      0,
+      0,
+      "82.3333 mm"
+     ]
+    },
+    {
+     "t": "13.5 s",
+     "for": "0.7 s",
+     "drive": "bett_fahren",
+     "to": "38 mm",
+     "hand": false,
+     "hold": "999 s"
+    },
+    {
+     "t": "13.5 s",
+     "for": "0.7 s",
+     "change": "kopf",
+     "shift": [
+      "-17 mm",
+      0,
+      "86.6667 mm"
+     ]
+    },
+    {
+     "t": "13.5 s",
+     "for": "0.7 s",
+     "change": "arm",
+     "shift": [
+      0,
+      0,
+      "86.6667 mm"
+     ]
+    },
+    {
+     "t": "14.2 s",
+     "for": "0.7 s",
+     "drive": "bett_fahren",
+     "to": "-38 mm",
+     "hand": false,
+     "hold": "999 s"
+    },
+    {
+     "t": "14.2 s",
+     "for": "0.7 s",
+     "change": "kopf",
+     "shift": [
+      "17 mm",
+      0,
+      "91 mm"
+     ]
+    },
+    {
+     "t": "14.2 s",
+     "for": "0.7 s",
+     "change": "arm",
+     "shift": [
+      0,
+      0,
+      "91 mm"
+     ]
+    },
+    {
+     "t": "14.9 s",
+     "for": "0.7 s",
+     "drive": "bett_fahren",
+     "to": "38 mm",
+     "hand": false,
+     "hold": "999 s"
+    },
+    {
+     "t": "14.9 s",
+     "for": "0.7 s",
+     "change": "kopf",
+     "shift": [
+      "-17 mm",
+      0,
+      "95.3333 mm"
+     ]
+    },
+    {
+     "t": "14.9 s",
+     "for": "0.7 s",
+     "change": "arm",
+     "shift": [
+      0,
+      0,
+      "95.3333 mm"
+     ]
+    },
+    {
+     "t": "15.6 s",
+     "for": "0.7 s",
+     "drive": "bett_fahren",
+     "to": "-38 mm",
+     "hand": false,
+     "hold": "999 s"
+    },
+    {
+     "t": "15.6 s",
+     "for": "0.7 s",
+     "change": "kopf",
+     "shift": [
+      "17 mm",
+      0,
+      "99.6667 mm"
+     ]
+    },
+    {
+     "t": "15.6 s",
+     "for": "0.7 s",
+     "change": "arm",
+     "shift": [
+      0,
+      0,
+      "99.6667 mm"
+     ]
+    },
+    {
+     "t": "16.3 s",
+     "for": "0.7 s",
+     "drive": "bett_fahren",
+     "to": "38 mm",
+     "hand": false,
+     "hold": "999 s"
+    },
+    {
+     "t": "16.3 s",
+     "for": "0.7 s",
+     "change": "kopf",
+     "shift": [
+      "-17 mm",
+      0,
+      "104 mm"
+     ]
+    },
+    {
+     "t": "16.3 s",
+     "for": "0.7 s",
+     "change": "arm",
+     "shift": [
+      0,
+      0,
+      "104 mm"
+     ]
+    },
+    {
+     "t": "0.2 s",
+     "for": "16.8 s",
+     "change": "vase",
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "t": "17.2 s",
+     "for": "0.3 s",
+     "push": [
+      "seiten[1]",
+      "270 mm",
+      "300 mm",
+      "3 mm"
+     ],
+     "force": [
+      "-6 N",
+      0,
+      0
+     ],
+     "button": "An die Scheibe tippen"
+    }
+   ]
+  },
+  {
+   "title": "Magnete und Spule",
+   "duration": "9 s",
+   "expect": [
+    "design stays upright"
+   ],
+   "camera": {
+    "from": [
+     "30 deg",
+     "10 deg"
+    ],
+    "at": [
+     "300 mm",
+     "60 mm",
+     "330 mm"
+    ],
+    "span": "900 mm"
+   },
+   "sliders": [
+    {
+     "name": "Zug am Griff",
+     "id": "zug",
+     "range": [
+      "1 N",
+      "20 N"
+     ],
+     "value": "3 N",
+     "step": "1 N",
+     "shownAs": "force"
+    },
+    {
+     "name": "Zug am Filament",
+     "id": "zugf",
+     "range": [
+      "1 N",
+      "20 N"
+     ],
+     "value": "4 N",
+     "step": "1 N",
+     "shownAs": "force"
+    }
+   ],
+   "steps": [
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "drucker",
+     "opacity": 0
+    },
+    {
+     "t": "0.05 s",
+     "for": "0.05 s",
+     "change": "dampf",
+     "opacity": 0
+    },
+    {
+     "t": "1.5 s",
+     "for": "2 s",
+     "push": [
+      "tuer.griff",
+      0,
+      "-26 mm",
+      0
+     ],
+     "force": [
+      0,
+      "-1 * zug",
+      0
+     ],
+     "button": "Am Griff ziehen"
+    },
+    {
+     "t": "0.1 s",
+     "for": "0.3 s",
+     "change": "ptfe",
+     "opacity": 1
+    },
+    {
+     "t": "5 s",
+     "for": "1 s",
+     "push": [
+      "spule",
+      0,
+      "-35 mm",
+      "94 mm"
+     ],
+     "force": [
+      "zugf",
+      0,
+      0
+     ],
+     "hand": false,
+     "button": "Am Filament ziehen"
+    }
+   ],
+   "readouts": [
+    {
+     "name": "Tür offen",
+     "text": "{tuer_schwenken as angle}"
+    },
+    {
+     "name": "Magnetkraft",
+     "pull": "magnete[0]"
+    },
+    {
+     "name": "Spule gedreht",
+     "joint": "spule_drehen"
+    }
+   ]
+  },
+  {
+   "title": "Strom abschalten",
+   "duration": "6 s",
+   "expect": [
+    "design stays upright"
+   ],
+   "camera": {
+    "from": [
+     "128 deg",
+     "14 deg"
+    ],
+    "at": [
+     "leiste.xmax - 60 mm",
+     "leiste.ymax",
+     "240 mm"
+    ],
+    "span": "760 mm"
+   },
+   "steps": [
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "drucker",
+     "opacity": 0
+    },
+    {
+     "t": "0.2 s",
+     "for": "1 s",
+     "drive": "bett_fahren",
+     "to": "-38 mm",
+     "hand": false,
+     "hold": "999 s"
+    },
+    {
+     "t": "1.2 s",
+     "for": "1 s",
+     "drive": "bett_fahren",
+     "to": "20 mm",
+     "hand": false,
+     "hold": "999 s"
+    },
+    {
+     "t": "2.4 s",
+     "for": "0.6 s",
+     "push": [
+      "design",
+      "leiste.xmax - 38 mm",
+      "leiste.ymax",
+      "(leiste.zmin + leiste.zmax) / 2"
+     ],
+     "force": [
+      0,
+      "-8 N",
+      0
+     ],
+     "button": "Leiste ausschalten"
+    },
+    {
+     "t": "2.8 s",
+     "for": "0.8 s",
+     "change": "dampf",
+     "opacity": 0
+    }
+   ]
+  },
+  {
+   "title": "Tür belasten",
+   "duration": "7 s",
+   "expect": [
+    "design stays upright"
+   ],
+   "camera": {
+    "from": [
+     "35 deg",
+     "12 deg"
+    ],
+    "at": [
+     "250 mm",
+     "60 mm",
+     "240 mm"
+    ],
+    "span": "1300 mm"
+   },
+   "sliders": [
+    {
+     "name": "Last am Griff",
+     "id": "last",
+     "range": [
+      "10 N",
+      "100 N"
+     ],
+     "value": "50 N",
+     "step": "10 N",
+     "shownAs": "force"
+    }
+   ],
+   "steps": [
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "drucker",
+     "opacity": 0
+    },
+    {
+     "t": "0.05 s",
+     "for": "0.05 s",
+     "change": "dampf",
+     "opacity": 0
+    },
+    {
+     "t": "0.5 s",
+     "for": "2 s",
+     "drive": "tuer_schwenken",
+     "to": "90 deg",
+     "grip": "tuer.griff",
+     "hold": "0.2 s",
+     "button": "Tür öffnen"
+    },
+    {
+     "t": "3.2 s",
+     "for": "3 s",
+     "push": [
+      "tuer.griff",
+      0,
+      "-26 mm",
+      0
+     ],
+     "force": [
+      0,
+      0,
+      "-1 * last"
+     ],
+     "ramp": "0.5 s",
+     "button": "Auf den Griff drücken"
+    }
+   ],
+   "readouts": [
+    {
+     "name": "Last",
+     "text": "{last / (9.81 m/s2) as mass}"
+    },
+    {
+     "name": "Kippt ohne Drucker etwa ab",
+     "text": "{(35.9 N*m + bodenplatte.mass * gravity * (bodenplatte.vorn + bodenplatte.y)) / (339 mm) as force}"
+    }
+   ]
+  }
+ ],
+ "magnets": {
+  "magnete": {
+   "grade": "N42"
+  }
+ }
+}

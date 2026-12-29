@@ -1,0 +1,15 @@
+partdown 3
+part "Seitenscheibe" {
+  material "Clear polycarbonate" (density: 1200 kg/m3)
+  color "#d5e6ea"
+  bought
+  designation "Polycarbonat klar, {breite:mm} x {hoehe:mm} x {dicke:mm} mm"
+  param breite = 541 mm in 200..900 mm "Breite"
+  param hoehe = 541 mm in 200..900 mm "Höhe"
+  param dicke = 3 mm in 2..4 mm "Dicke"
+
+  // Beim Kunststoffhändler fertig zugeschnitten bestellen.
+  sketch zuschnitt on xy { platte = rect(breite, hoehe, center: [breite / 2, hoehe / 2], corner: 2 mm) }
+  platte = extrude(zuschnitt, dicke)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

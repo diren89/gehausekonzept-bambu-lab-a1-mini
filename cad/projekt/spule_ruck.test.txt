@@ -1,0 +1,63 @@
+{
+ "title": "Volle Spule und Ruck",
+ "format": "5.161",
+ "target": 3,
+ "body": "spulenhalter",
+ "inputs": [
+  "spule.mass",
+  "main.spule_b",
+  "main.spule_d",
+  "main.spule_loch",
+  "spulenhalter.luft_oben",
+  "spulenhalter.dorn_d"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d1fdqeux2166136261;axis=z;parts=01wp6,1,0 07pvu,1,0 0vdna,1,0 1nssh,28,4 2w6pj,1,1 4ae7q,1,0 4j34w,1,0 4kovb,1,0 5rywu,2,0 5zm57,36,0 78b6x,32,0 7ou3y,1,0 84og2,1,0 8qn12,1,0 8uk0c,1,0 bhn3c,2,0 ebdjl,4,0 etyrr,2,0 f4swk,12,0 fkk70,1,0 fkw3d,4,0 i0czq,2,0 jdlqq,1,0 k5s9u,8,0 ka9tj,1,0 mvsto,1,0 nqaxp,1,0 o0hon,1,0 omoo3,2,0 p491b,24,0 p5fon,20,0 q7xa4,1,0 r8lk4,1,0 rfh0v,2,0 soo28,4,0 t5cfu,44,0 vfyqw,1,0 xdqrp,77,4 xg4k0,2,0 ywloe,1,1;1nssh:contact=-21,39,-8,-8,22,22,0,0,30,30 -83,86,30.5,30.5,70.5,70.5,37.5,37.5,77.5,77.5 -132.5,0,-13,-13,-13,-13,-8,-8,-8,-8;2w6pj:contact=-21,39,-21,39 -83,86,-76,-6 -132.5,0,-132.5,-12;xdqrp:contact=-21,39,-7.8,-7.8,22.2,22.2,-0.2,-0.2,29.8,29.8 -83,86,30.2,30.2,70.2,70.2,37.8,37.8,77.8,77.8 -132.5,0,-17,-17,-17,-17,0,0,0,0;ywloe:contact=-21,39,-21,39 -83,86,-83,86 -132.5,0,0,0;xdqrp:material=1018 steel;ywloe:material=Aluminium composite;spule.mass @ spule.mass:g1:1250 @ spule.mass=1250;main.spule_b @ main.spule_b:mm1:70 @ main.spule_b=70;main.spule_d @ main.spule_d:mm1:200 @ main.spule_d=200;main.spule_loch @ main.spule_loch:mm1:53 @ main.spule_loch=53;spulenhalter.luft_oben @ spulenhalter.luft_oben:mm1:12 @ spulenhalter.luft_oben=12;spulenhalter.dorn_d @ spulenhalter.dorn_d:mm1:42 @ spulenhalter.dorn_d=42;2w6pj:layout=40000,0,0,-41,-112,60,169,132.5;making=rbh0mv;weighed=1q54jc6,qhhciq;#=1i0g5o8",
+  "touches": "0=1;0:xdqrp=1;1=1;1:ywloe=1;2=0.94;2:2w6pj=0.94;3=0.94;3:2w6pj=0.94",
+  "strength": "formed=",
+  "answer": "source=d1fdqeux2166136261;axis=z;solid=671748722;strength=1419525249;up=[0,0,1];asked=157805807;seconds=15"
+ },
+ "partBox": [
+  [-21,-83,-132.5],
+  [39,86,0]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": "60 s",
+ "temperature": "40 °C",
+ "clamps": [
+  {
+   "name": "Schrauben",
+   "faces": [
+    "schrauben hole [0,0,-1] from [-6.25,31.75,-8] to [-1.75,36.25,0] 0t7z-lbb2-314-7pr0-gwkf-@kohk",
+    "schrauben hole [0,0,-1] from [-6.25,71.75,-8] to [-1.75,76.25,0] 0t7z-bkrc-314-qpod-2t8m-@hlg6",
+    "schrauben hole [0,0,-1] from [23.75,31.75,-8] to [28.25,36.25,0] 0t7z-em1k-314-2t8m-qpod-@hp67",
+    "schrauben hole [0,0,-1] from [23.75,71.75,-8] to [28.25,76.25,0] 0t7z-seke-314-gwkf-7pr0-@l7bh"
+   ]
+  },
+  {
+   "name": "Dach",
+   "faces": [
+    "winkel flat [0,0,1] from [-21,0,0] to [39,86,0] 0t7z-lpm3-99-@hbrs"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Volle Spule",
+   "faces": [
+    "dorn convex [0,-1,0] from [-14.85,-83,-127.5] to [21,-5,-85.5] 0t7z-lpm3-228-@reqv"
+   ],
+   "force": [0,0,"-12.2583125 N"]
+  },
+  {
+   "name": "Ruck nach unten",
+   "faces": [
+    "dorn convex [0,-1,0] from [-14.85,-83,-127.5] to [21,-5,-85.5] 0t7z-lpm3-228-@reqv"
+   ],
+   "force": [0,0,"-50 N"]
+  }
+ ]
+}

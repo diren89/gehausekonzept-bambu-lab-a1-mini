@@ -1,0 +1,4 @@
+const {chromium}=require('playwright');const {execSync}=require('child_process');
+(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:1600,height:1300},reducedMotion:'reduce'});
+await p.goto('http://localhost:8123/');await p.addStyleTag({content:'.hero-text{display:none!important}.hero-bild{height:900px!important}.hero canvas{mask-image:none!important}'});await p.waitForSelector('.hero .bereit');await p.evaluate(()=>{const h=__seite.buehnen[0];h.boden=false;h.neu=true;__seite.wecken()});await p.waitForTimeout(1500);
+const d=await p.evaluate(()=>document.querySelector('.hero canvas').toDataURL('image/webp',.86));require('fs').writeFileSync(__dirname+'/../web/bild-start.webp',Buffer.from(d.split(',')[1],'base64'));await b.close()})();

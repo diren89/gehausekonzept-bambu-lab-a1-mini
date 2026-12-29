@@ -1,0 +1,12 @@
+partdown 3
+part "Senkschraube M4" {
+  material "1018 steel"
+  color "#b9bec2"
+  bought
+  designation "Senkschraube ISO 7046 M4 x {laenge:mm}"
+  param laenge = 16 mm in 10..50 mm "Länge"
+  // Kopf liegt bündig, damit die Bodenplatte flach steht.
+  sketch profil on xz { halb = polygon([[0, 0], [4 mm, 0], [2 mm, -2.2 mm], [2 mm, -laenge], [0, -laenge]]) }
+  schraube = revolve(profil, axis: y)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

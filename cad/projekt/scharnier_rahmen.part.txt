@@ -1,0 +1,21 @@
+partdown 3
+part "Scharnier am Rahmen" {
+  material "PETG"
+  color "#1c1c1e"
+  made by print(walls: 8, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+
+  param hoehe = 50 mm in 40..80 mm "Höhe"
+  // Umgreift die Lippe des Pfostens, eine Schraube sichert ihn von innen.
+  sketch profil on xy {
+    arm = polygon([[9 mm, 24.1 mm], [24.2 mm, 24.1 mm], [24.2 mm, 6.2 mm], [34.3 mm, 6.2 mm], [34.3 mm, -0.2 mm], [25 mm, -0.2 mm], [25 mm, -4 mm], [38 mm, -4 mm], [38 mm, 28 mm], [9 mm, 28 mm]])
+  }
+  arm = extrude(profil, hoehe)
+  // Untere Hälfte des Gelenks. Der Bolzen steckt von oben und fällt so auch ohne Mutter nicht heraus.
+  sketch auge_plan on xy { auge = circle(d: 9 mm, center: [43 mm, 0]) + rect(6 mm, 8.5 mm, center: [39 mm, 0.25 mm]) }
+  auge = extrude(auge_plan, hoehe / 2 - 0.2 mm)
+  bolzen = hole(auge.end, at: [43 mm, 0], d: 4.3 mm)
+  halter = hole(arm.back, at: [17 mm, 28 mm, hoehe / 2], d: 3.4 mm)
+  frame print_bed = place(arm.bottom, at: [0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,22 @@
+partdown 3
+part "Filamentspule (Platzhalter)" {
+  material "PETG"
+  mass 1.25 kg
+  color "#d98a3d"
+  bought
+  designation "vorhanden: volle 1-kg-Spule"
+  param durchmesser = 200 mm in 150..204 mm "Durchmesser"
+  param breite = 70 mm in 40..75 mm "Breite"
+  param bohrung = 53 mm in 50..60 mm "Loch"
+  // rough: Übliche Form, Maße an der eigenen Spule prüfen.
+  sketch kern_plan on xz { kern = circle(d: durchmesser - 12 mm) - circle(d: bohrung) }
+  wicklung = extrude(kern_plan, breite)
+  sketch rand_plan on xz { rand = circle(d: durchmesser) - circle(d: bohrung) - repeat(circle(d: 24 mm), at: [[0, 52 mm], [52 mm, 0], [0, -52 mm], [-52 mm, 0]]) }
+  rand_a = extrude(rand_plan, 4 mm)
+  sketch rand_plan_b on xz(breite - 4 mm) { rand = circle(d: durchmesser) - circle(d: bohrung) - repeat(circle(d: 24 mm), at: [[0, 52 mm], [52 mm, 0], [0, -52 mm], [-52 mm, 0]]) }
+  rand_b = extrude(rand_plan_b, 4 mm)
+  color rand_a "#4b5257"
+  color rand_b "#4b5257"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame achse = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

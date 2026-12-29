@@ -1,0 +1,20 @@
+partdown 3
+part "Scheibenklammer" {
+  material "PETG"
+  color "#1c1c1e"
+  made by print(walls: 5, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+
+  param breite = 11.4 mm in 8..40 mm "Breite"
+  param scheibe = 3 mm in 2..4 mm "Scheibendicke"
+  let tief = 24 mm - 6 mm - scheibe
+  // Der Fuß drückt die Scheibe von innen gegen die Lippe.
+  sketch seite on yz { winkel = polygon([[-6 mm, 0], [7.3 mm, 0], [7.3 mm, -tief], [14 mm, -tief], [14 mm, 3 mm], [10 mm, 7 mm], [-6 mm, 7 mm]]) }
+  winkel = extrude(seite, breite, both: true)
+  loch = hole(winkel.top, at: [0, 0], d: 3.4 mm)
+  // Der Schraubenkopf sitzt versenkt, daneben bleibt die Klammer dick.
+  sketch senkung_plan on xy(7 mm) { senkung = circle(d: 6.8 mm) }
+  senkung = cut(senkung_plan, 3 mm)
+  frame print_bed = place(winkel.right, at: [0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
