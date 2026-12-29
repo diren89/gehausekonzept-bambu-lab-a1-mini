@@ -1,0 +1,1 @@
+# gehausekonzept-bambu-lab-a1-mini
