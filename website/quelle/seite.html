@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
 <title>Gehäuse für den A1 mini, Produktseite</title>
-<meta name="claude:search" content="Produktseite für ein selbst gedrucktes 3D-Drucker-Gehäuse mit Sichtfenstern, Absaugung und Hygrometer. Besucher scrollen durch das 3D-Modell, drehen, öffnen und zerlegen es und laden die Schnittdateien für fünf Platten als DXF und SVG. Dunkles und helles Glas-Design, bildschirmfüllende 3D-Kamerafahrt, die dem Scrollen folgt.">
+<meta name="description" content="Ein Gehäuse zum Selberbauen für den Bambu Lab A1 mini, mit 3D-Ansicht, Druckdateien, Schnittdateien und Bauanleitung.">
 <link rel="stylesheet" href="odsv/tokens.css">
 <link rel="stylesheet" href="odsv/odsv.css">
 <link rel="stylesheet" href="seite.css">
@@ -21,11 +21,12 @@
     <a class="odsv-brand" href="#start"><span class="odsv-brand__name">Gehäuse A1 mini</span></a>
     <nav aria-label="Hauptnavigation" class="odsv-topbar__nav" id="nav">
       <ul class="odsv-nav">
-        <li><a class="odsv-nav__link" href="#einblick">Einblick</a></li>
         <li><a class="odsv-nav__link" href="#ansicht">3D-Ansicht</a></li>
         <li><a class="odsv-nav__link" href="#technik">Technik</a></li>
         <li><a class="odsv-nav__link" href="#sicherheit">Sicherheit</a></li>
         <li><a class="odsv-nav__link" href="#dateien">Schnittdateien</a></li>
+        <li><a class="odsv-nav__link" href="#drucken">Druckdateien</a></li>
+        <li><a class="odsv-nav__link" href="anleitung.html">Bauanleitung</a></li>
       </ul>
     </nav>
     <div class="odsv-topbar__actions">
@@ -44,7 +45,7 @@
       <p class="odsv-sub">Das Gehäuse für deinen A1&nbsp;mini. Zum Selberbauen.</p>
       <div class="odsv-cluster odsv-cluster--center">
         <a class="odsv-btn odsv-btn--primary" href="#ansicht">In 3D erleben</a>
-        <a class="odsv-btn odsv-btn--ghost" href="#dateien">Schnittdateien</a>
+        <a class="odsv-btn odsv-btn--ghost" href="anleitung.html">Bauanleitung</a>
       </div>
     </div>
     <div class="buehne" data-stage="hero" role="img" aria-label="3D-Ansicht: schwarzes Gehäuse mit klaren Scheiben, darin ein 3D-Drucker mit Filamentspule darüber">
@@ -171,18 +172,32 @@
   </div>
 </section>
 
+<section class="odsv-section odsv-section--rule" id="drucken" aria-labelledby="h-drucken">
+  <div class="odsv-container">
+    <header class="odsv-section-head odsv-section-head--center">
+      <h2 class="gross-titel" id="h-drucken">Und jetzt drucken.</h2>
+      <p class="odsv-sub">Alle 118 Teile, sortiert auf 14 Druckplatten für deinen A1&nbsp;mini.</p>
+    </header>
+    <ul class="ladeliste" role="list">
+      <li><div><h3 class="odsv-h3">Druckplatten</h3><p>14 Dateien im Format 3MF für Bambu Studio, mit Wänden und Füllung je Teil.</p></div><a class="odsv-btn odsv-btn--primary" href="downloads/druckplatten-a1-mini-3mf.zip" download>3MF laden</a></li>
+      <li><div><h3 class="odsv-h3">Einzelteile</h3><p>23 verschiedene Teile als STL. Wie oft du sie brauchst, steht in der Bauanleitung.</p></div><a class="odsv-btn odsv-btn--secondary" href="downloads/einzelteile-stl.zip" download>STL laden</a></li>
+      <li><div><h3 class="odsv-h3">CAD-Modell</h3><p>Die ganze Baugruppe als STEP, zum Messen und Weiterentwickeln.</p></div><a class="odsv-btn odsv-btn--secondary" href="downloads/gehaeuse-a1-mini.step" download>STEP laden</a></li>
+    </ul>
+  </div>
+</section>
+
 <section class="ende" aria-labelledby="h-schluss">
   <div class="odsv-container odsv-center schluss">
     <h2 class="gigant" id="h-schluss">Jetzt du.</h2>
     <p class="odsv-sub">Fang mit einer Ecke an. Die Anleitung führt dich durch jeden weiteren Schritt.</p>
-    <a class="odsv-btn odsv-btn--primary" href="https://claude.ai/artifact/ND599T3gJ53CZJJtSmceoU">Bauanleitung öffnen</a>
+    <a class="odsv-btn odsv-btn--primary" href="anleitung.html">Bauanleitung öffnen</a>
   </div>
   <div class="buehne" data-stage="ende" aria-hidden="true"></div>
 </section>
 </main>
 
 <footer class="odsv-footer">
-  <div class="odsv-container"><div class="odsv-footer__grid"><p>Stand 29.12.2026. Maße und Stückzahlen aus dem 3D-Modell, Kosten aus Suchergebnissen und Schätzungen. Privates Projekt, keine Verbindung zu Bambu Lab.</p><span class="odsv-wordmark">Gehäuse A1 mini</span></div></div>
+  <div class="odsv-container"><div class="odsv-footer__grid"><p>Stand 29.12.2026. Maße und Stückzahlen aus dem 3D-Modell, Kosten aus Suchergebnissen und Schätzungen. Privates Projekt, keine Verbindung zu Bambu Lab. <a class="odsv-link" href="https://github.com/diren89/gehausekonzept-bambu-lab-a1-mini">Quelldateien auf GitHub</a></p><span class="odsv-wordmark">Gehäuse A1 mini</span></div></div>
 </footer>
 <script type="module" src="seite.js"></script>
 </body>

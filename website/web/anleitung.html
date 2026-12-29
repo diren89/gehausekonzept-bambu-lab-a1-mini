@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Bauanleitung, Gehäuse für den A1 mini</title>
+<meta name="description" content="Bauanleitung in 30 Schritten mit 3D-Ansicht, Einkaufsliste und Druckdateien für das Gehäuse zum Bambu Lab A1 mini.">
+<link rel="stylesheet" href="odsv/tokens.css">
+<link rel="stylesheet" href="odsv/odsv.css">
+<link rel="stylesheet" href="seite.css">
+<script src="odsv/odsv.js"></script>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head>
+<body>
+<!--ODSV-SPRITE--><svg xmlns="http://www.w3.org/2000/svg" class="odsv-sprite" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="odsv-icon-warning" viewBox="0 0 24 24"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.5v.01"/></symbol><symbol id="odsv-icon-error" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></symbol><symbol id="odsv-icon-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol><symbol id="odsv-icon-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="odsv-icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol><symbol id="odsv-icon-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z"/></symbol></svg><!--/ODSV-SPRITE-->
+<a class="odsv-skip" href="#inhalt">Zum Inhalt</a>
+
+<header class="odsv-topbar">
+  <div class="odsv-topbar__inner">
+    <a class="odsv-brand" href="index.html"><span class="odsv-brand__name">Gehäuse A1 mini</span></a>
+    <nav aria-label="Hauptnavigation" class="odsv-topbar__nav" id="nav">
+      <ul class="odsv-nav">
+        <li><a class="odsv-nav__link" href="#vorher">Vorbereiten</a></li>
+        <li><a class="odsv-nav__link" href="#einkaufen">Einkaufen</a></li>
+        <li><a class="odsv-nav__link" href="#drucken">Drucken</a></li>
+        <li><a class="odsv-nav__link" href="#bauen">Bauen</a></li>
+      </ul>
+    </nav>
+    <div class="odsv-topbar__actions">
+      <button type="button" class="odsv-icon-btn odsv-theme-toggle" data-odsv-theme-toggle aria-pressed="false" aria-label="Helles Theme aktivieren"><svg class="odsv-icon odsv-theme-toggle__sun" aria-hidden="true"><use href="#odsv-icon-sun"/></svg><svg class="odsv-icon odsv-theme-toggle__moon" aria-hidden="true"><use href="#odsv-icon-moon"/></svg></button>
+      <button aria-controls="nav" aria-expanded="false" aria-label="Menü" class="odsv-icon-btn odsv-topbar__toggle" data-odsv-nav-toggle type="button"><svg aria-hidden="true" class="odsv-icon"><use href="#odsv-icon-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="inhalt">
+<section class="odsv-container odsv-center kopf anfang">
+  <h1 class="gigant">Bau es selbst.</h1>
+  <p class="odsv-sub">In 30 Schritten vom ersten Druckteil zum fertigen Gehäuse.</p>
+  <div class="odsv-cluster odsv-cluster--center"><a class="odsv-btn odsv-btn--primary" href="#bauen">Zu den Bauschritten</a><a class="odsv-btn odsv-btn--ghost" href="#drucken">Druckdateien</a></div>
+</section>
+
+<section class="odsv-container odsv-stack">
+  <div class="odsv-callout odsv-callout--danger" role="note">
+    <p class="odsv-callout__head"><svg aria-hidden="true" class="odsv-icon"><use href="#odsv-icon-error"/></svg><span class="odsv-callout__label">Zuerst lesen</span></p>
+    <p class="odsv-callout__title">Noch nicht gebaut, nicht zertifiziert</p>
+    <p class="odsv-callout__text">Das Gehäuse ist ein Entwurf vom Rechner. PETG ist brennbar, und das Gehäuse schaltet bei Überhitzung nicht selbst ab. Lass den Entwurf vor der Benutzung von einer Fachperson prüfen, häng einen Rauchmelder auf und druck nur unter Aufsicht.</p>
+  </div>
+  <div class="odsv-callout odsv-callout--warning" role="note">
+    <p class="odsv-callout__head"><svg aria-hidden="true" class="odsv-icon"><use href="#odsv-icon-warning"/></svg><span class="odsv-callout__label">Tür und Kippen</span></p>
+    <p class="odsv-callout__title">Nicht auf die offene Tür stützen</p>
+    <p class="odsv-callout__text">Ohne Drucker kippt das Gehäuse rechnerisch ab etwa 15&nbsp;kg am Griff der offenen Tür, mit Drucker ab etwa 21&nbsp;kg.</p>
+  </div>
+</section>
+
+<section class="odsv-container" id="vorher" aria-labelledby="h-vorher">
+  <header class="kopf"><h2 class="gross-titel" id="h-vorher">Erst messen.</h2><p class="odsv-sub">Zwei Dinge, bevor du Platten bestellst und den Drucker startest.</p></header>
+  <div class="vorher"><div><h3 class="odsv-h3">Drucker und Hygrometer nachmessen</h3><ul class="saetze"><li>Miss Breite, Tiefe und Höhe deines Druckers samt Spule und Schläuchen, dazu den ganzen Weg des Betts.</li><li>Vergleiche: Innen sind es rund 452 mm Breite, 542 mm Tiefe und 596 mm Höhe ab Bodenplatte.</li><li>Miss auch das Einbaumaß des Hygrometers. Das Loch hat 46 mm.</li><li>Bei der Steckdosenleiste Länge, Breite und Höhe messen: Das Modell rechnet mit 265 mm, 75 mm und 50 mm. Weicht sie ab, die Maße im Modell ändern.</li><li>Bestelle Platten erst danach.</li><li>Auch die Spule messen: Durchmesser 200 mm, Breite 70 mm, Loch 53 mm. Größere Spulen zuerst im Modell ändern.</li></ul></div><div><h3 class="odsv-h3">Eine Ecke zur Probe drucken</h3><ul class="saetze"><li>Drucke eine Ecke, eine Schiene, eine Klammer und eine Kappe.</li><li>Stift, Gewindestange und Schraube müssen passen. Sonst im Slicer die Lochkompensation anpassen.</li><li>Filament vorher trocknen und bei hohen Teilen einen Rand (Brim) verwenden.</li></ul></div></div>
+</section>
+
+<section class="odsv-container" id="einkaufen" aria-labelledby="h-einkaufen">
+  <header class="kopf"><h2 class="gross-titel" id="h-einkaufen">Alles auf einer Liste.</h2><p class="odsv-sub">Dazu etwa 3,5&nbsp;kg schwarzes PETG. Mit Reserve reichen vier Spulen zu 1&nbsp;kg.</p></header>
+  <div class="listen">
+    <div class="breit-spalte"><h3 class="odsv-h3">Platten nach Maß</h3><div class="odsv-table-wrap" role="region" aria-label="Platten" tabindex="0"><table class="odsv-table"><caption class="odsv-sr-only">Platten</caption><thead><tr><th scope="col">Platte</th><th scope="col">Stück</th><th scope="col">Maß</th><th scope="col">Material</th></tr></thead><tbody><tr><td>Türscheibe</td><td>1</td><td>416 × 449 × 3&nbsp;mm</td><td>Polycarbonat klar</td></tr><tr><td>Seitenscheibe</td><td>2</td><td>541 × 541 × 3&nbsp;mm</td><td>Polycarbonat klar</td></tr><tr><td>Dachplatte</td><td>1</td><td>451 × 541 × 3&nbsp;mm</td><td>Alu-Verbund weiß, FR</td></tr><tr><td>Rückwand</td><td>1</td><td>451 × 541 × 3&nbsp;mm</td><td>Alu-Verbund weiß, FR</td></tr><tr><td>Bodenplatte</td><td>1</td><td>530 × 665 × 5&nbsp;mm</td><td>Aluminium EN AW-6082 T6</td></tr></tbody></table></div>
+    <p><a class="odsv-link" href="downloads/schnittdateien.zip" download>Schnittdateien als ZIP laden</a></p></div>
+    <div><h3 class="odsv-h3">Schrauben und Normteile</h3><div class="odsv-table-wrap" role="region" aria-label="Schrauben und Normteile" tabindex="0"><table class="odsv-table"><caption class="odsv-sr-only">Schrauben und Normteile</caption><thead><tr><th scope="col">Teil</th><th scope="col">Stück</th></tr></thead><tbody><tr><td>Gewindestange M4, 493 mm</td><td>4</td></tr><tr><td>Gewindestange M4, 583 mm</td><td>4</td></tr><tr><td>Gewindestange M4, 594,5 mm</td><td>4</td></tr><tr><td>Magnet 10 × 3 mm</td><td>2</td></tr><tr><td>Mutter M3</td><td>4</td></tr><tr><td>Mutter M4</td><td>20</td></tr><tr><td>Schraube M3 × 10</td><td>41</td></tr><tr><td>Schraube M3 × 12</td><td>6</td></tr><tr><td>Schraube M3 × 16</td><td>8</td></tr><tr><td>Schraube M4 × 10</td><td>2</td></tr><tr><td>Schraube M4 × 20</td><td>6</td></tr><tr><td>Schraube M4 × 25</td><td>4</td></tr><tr><td>Schraube M4 × 45</td><td>8</td></tr><tr><td>Schraube M4 × 60</td><td>2</td></tr><tr><td>Senkschraube M4 × 10</td><td>4</td></tr><tr><td>Sicherungsmutter M3</td><td>8</td></tr><tr><td>Sicherungsmutter M4</td><td>20</td></tr><tr><td>Verbindungsmutter M4 × 12</td><td>4</td></tr><tr><td>Zylinderstift 4 × 16</td><td>44</td></tr></tbody></table></div></div>
+    <div><h3 class="odsv-h3">Kaufteile</h3><div class="odsv-table-wrap" role="region" aria-label="Kaufteile" tabindex="0"><table class="odsv-table"><caption class="odsv-sr-only">Kaufteile</caption><thead><tr><th scope="col">Teil</th><th scope="col">Stück</th><th scope="col">Worauf achten</th></tr></thead><tbody><tr><td>Thermo-Hygrometer, rund</td><td>1</td><td>Einbauloch 46&nbsp;mm</td></tr><tr><td>Lüfter 120 × 120 × 25&nbsp;mm</td><td>1</td><td>12&nbsp;V, mit Drehzahlregler</td></tr><tr><td>Fingerschutzgitter 120&nbsp;mm</td><td>2</td><td>Aus Draht, höchstens 9&nbsp;mm Lücke</td></tr><tr><td>Aktivkohlematte 130 × 130 × 10&nbsp;mm</td><td>2</td><td></td></tr><tr><td>Steckdosenleiste, 3-fach mit Schalter</td><td>1</td><td>Das Modell rechnet mit 265 × 75 × 50&nbsp;mm</td></tr><tr><td>Abluftschlauch 100 mm</td><td>1</td><td>Aluminium oder schwer entflammbar, Länge bis zum Fenster messen</td></tr><tr><td>Schlauchschelle für 100 mm</td><td>1</td><td></td></tr><tr><td>Steckernetzteil 12 V mit CE-Zeichen</td><td>1</td><td>Mit fertigem Stecker passend zum Lüfter, keine Kabel flicken</td></tr><tr><td>Rauchmelder</td><td>1</td><td>Für den Raum, in dem gedruckt wird</td></tr><tr><td>Antirutschmatte</td><td>1</td><td>Unter die Bodenplatte, etwa 53 x 66 cm zuschneiden. Schützt den Tisch und bremst das Rutschen.</td></tr><tr><td>PTFE-Schlauch 4 mm außen, 2 mm innen</td><td>1</td><td>Etwa 60 cm, am eingebauten Drucker auf Länge schneiden. Der Schlauch vom Drucker kann passen.</td></tr></tbody></table></div><h3 class="odsv-h3 abstand">Werkzeug</h3><ul class="saetze"><li>Bandmaß und Messschieber</li><li>Kreuzschlitz-Schraubendreher PH1 und PH2, einer davon kurz</li><li>Steckschlüssel 7 mm, außen höchstens 11,5 mm dick</li><li>Maulschlüssel 5,5 mm und 7 mm</li><li>Metallsäge und Feile, für die Kanten der Bodenplatte und falls die Gewindestangen gekürzt werden müssen</li><li>Schutzbrille, FFP2-Maske und Zwingen, falls du selbst bohrst oder sägst</li><li>Weiche Decke als Unterlage</li></ul></div>
+  </div>
+</section>
+
+<section class="odsv-container" id="drucken" aria-labelledby="h-drucken">
+  <header class="kopf"><h2 class="gross-titel" id="h-drucken">14 Platten. Fertig sortiert.</h2><p class="odsv-sub">Für das Druckbett des A1&nbsp;mini angeordnet, Wände und Füllung sind eingestellt.</p></header>
+  <div class="odsv-cluster knopfzeile">
+    <a class="odsv-btn odsv-btn--primary" href="downloads/druckplatten-a1-mini-3mf.zip" download><svg class="odsv-icon" aria-hidden="true"><use href="#odsv-icon-download"/></svg>Alle Platten laden</a>
+    <span class="odsv-small">3MF für Bambu Studio, 0,9&nbsp;MB</span>
+  </div>
+  <ol class="druckplatten">
+<li><a class="platte-link" href="downloads/platte-01.3mf" download><b>Platte 1</b><span>1 × Filterkasten</span><em>3MF laden</em></a></li>
+<li><a class="platte-link" href="downloads/platte-02.3mf" download><b>Platte 2</b><span>1 × Schutzgitter innen</span><em>3MF laden</em></a></li>
+<li><a class="platte-link" href="downloads/platte-03.3mf" download><b>Platte 3</b><span>1 × Schlauchstutzen, 5 × Schiene</span><em>3MF laden</em></a></li>
+<li><a class="platte-link" href="downloads/platte-04.3mf" download><b>Platte 4</b><span>1 × Ecke, 1 × Spulenhalter, 1 × Schiene, 1 × Fuß</span><em>3MF laden</em></a></li>
+<li><a class="platte-link" href="downloads/platte-05.3mf" download><b>Platte 5</b><span>1 × Ecke, 1 × Filamentführung, 3 × Schiene, 1 × Fuß, 10 × Abdeckkappe</span><em>3MF laden</em></a></li>
+<li><a class="platte-link" href="downloads/platte-06.3mf" download><b>Platte 6</b><span>1 × Ecke, 5 × Schiene, 1 × Fuß, 1 × Türanschlag, 1 × Magnetdeckel</span><em>3MF laden</em></a></li>
+<li><a class="platte-link" href="downloads/platte-07.3mf" download><b>Platte 7</b><span>1 × Ecke, 5 × Schiene, 1 × Fuß, 6 × Scheibenklammer</span><em>3MF laden</em></a></li>
+<li><a class="platte-link" href="downloads/platte-08.3mf" download><b>Platte 8</b><span>1 × Ecke, 5 × Schiene, 7 × Scheibenklammer</span><em>3MF laden</em></a></li>
+<li><a class="platte-link" href="downloads/platte-09.3mf" download><b>Platte 9</b><span>1 × Ecke, 4 × Schiene, 1 × Scharnier am Rahmen, 7 × Scheibenklammer</span><em>3MF laden</em></a></li>
+<li><a class="platte-link" href="downloads/platte-10.3mf" download><b>Platte 10</b><span>1 × Ecke, 1 × Schiene, 1 × Scharnier am Rahmen, 1 × Türgriff, 7 × Scheibenklammer</span><em>3MF laden</em></a></li>
+<li><a class="platte-link" href="downloads/platte-11.3mf" download><b>Platte 11</b><span>1 × Ecke, 1 × Schiene, 1 × Filterdeckel, 7 × Scheibenklammer</span><em>3MF laden</em></a></li>
+<li><a class="platte-link" href="downloads/platte-12.3mf" download><b>Platte 12</b><span>1 × Blende links, 1 × Leistenhalter, 1 × Schiene, 1 × Abdeckkappe</span><em>3MF laden</em></a></li>
+<li><a class="platte-link" href="downloads/platte-13.3mf" download><b>Platte 13</b><span>1 × Blende mit Hygrometer-Loch, 1 × Leistenhalter, 1 × Schiene, 1 × Abdeckkappe</span><em>3MF laden</em></a></li>
+<li><a class="platte-link" href="downloads/platte-14.3mf" download><b>Platte 14</b><span>1 × Blende rechts, 2 × Scheibenklammer, 8 × Abdeckkappe, 2 × Scharnier an der Tür</span><em>3MF laden</em></a></li>
+  </ol>
+  <p class="odsv-body">Prüfe im Slicer Druckerprofil, PETG-Profil und Stützen, bevor du druckst.</p>
+  <h3 class="odsv-h3 abstand">Einzelteile und CAD-Modell</h3>
+  <div class="odsv-cluster knopfzeile">
+    <a class="odsv-btn odsv-btn--secondary" href="downloads/einzelteile-stl.zip" download>Alle STL laden</a><span class="odsv-small">0,5&nbsp;MB</span>
+    <a class="odsv-btn odsv-btn--secondary" href="downloads/gehaeuse-a1-mini.step" download>STEP-Modell laden</a><span class="odsv-small">ganze Baugruppe, 2,1&nbsp;MB</span>
+  </div>
+  <div class="odsv-table-wrap" role="region" aria-label="Einzelteile als STL" tabindex="0"><table class="odsv-table"><caption class="odsv-sr-only">Einzelteile als STL</caption><thead><tr><th scope="col">Teil</th><th scope="col">Stück</th><th scope="col">Wände</th><th scope="col">Füllung</th><th scope="col">Datei</th></tr></thead><tbody><tr><td>Ecke A</td><td>4</td><td>3</td><td>20&nbsp;%</td><td><a class="odsv-link" href="downloads/ecke-a.stl" download aria-label="Ecke A als STL laden">STL</a></td></tr><tr><td>Ecke B</td><td>4</td><td>3</td><td>20&nbsp;%</td><td><a class="odsv-link" href="downloads/ecke-b.stl" download aria-label="Ecke B als STL laden">STL</a></td></tr><tr><td>Schiene 150 mm</td><td>8</td><td>3</td><td>15&nbsp;%</td><td><a class="odsv-link" href="downloads/schiene-150.stl" download aria-label="Schiene 150 mm als STL laden">STL</a></td></tr><tr><td>Schiene 130 mm</td><td>24</td><td>3</td><td>15&nbsp;%</td><td><a class="odsv-link" href="downloads/schiene-130.stl" download aria-label="Schiene 130 mm als STL laden">STL</a></td></tr><tr><td>Abdeckkappe</td><td>20</td><td>2</td><td>30&nbsp;%</td><td><a class="odsv-link" href="downloads/abdeckkappe.stl" download aria-label="Abdeckkappe als STL laden">STL</a></td></tr><tr><td>Fuß</td><td>4</td><td>4</td><td>40&nbsp;%</td><td><a class="odsv-link" href="downloads/fuss.stl" download aria-label="Fuß als STL laden">STL</a></td></tr><tr><td>Scheibenklammer</td><td>34</td><td>5</td><td>60&nbsp;%</td><td><a class="odsv-link" href="downloads/scheibenklammer.stl" download aria-label="Scheibenklammer als STL laden">STL</a></td></tr><tr><td>Blendenklammer</td><td>2</td><td>5</td><td>60&nbsp;%</td><td><a class="odsv-link" href="downloads/blendenklammer.stl" download aria-label="Blendenklammer als STL laden">STL</a></td></tr><tr><td>Scharnier am Rahmen</td><td>2</td><td>8</td><td>60&nbsp;%</td><td><a class="odsv-link" href="downloads/scharnier-rahmen.stl" download aria-label="Scharnier am Rahmen als STL laden">STL</a></td></tr><tr><td>Türanschlag</td><td>1</td><td>4</td><td>40&nbsp;%</td><td><a class="odsv-link" href="downloads/tueranschlag.stl" download aria-label="Türanschlag als STL laden">STL</a></td></tr><tr><td>Magnetdeckel</td><td>1</td><td>4</td><td>60&nbsp;%</td><td><a class="odsv-link" href="downloads/magnetdeckel.stl" download aria-label="Magnetdeckel als STL laden">STL</a></td></tr><tr><td>Blende links</td><td>1</td><td>3</td><td>20&nbsp;%</td><td><a class="odsv-link" href="downloads/blende-links.stl" download aria-label="Blende links als STL laden">STL</a></td></tr><tr><td>Blende mit Hygrometer-Loch</td><td>1</td><td>3</td><td>20&nbsp;%</td><td><a class="odsv-link" href="downloads/blende-mitte.stl" download aria-label="Blende mit Hygrometer-Loch als STL laden">STL</a></td></tr><tr><td>Blende rechts</td><td>1</td><td>3</td><td>20&nbsp;%</td><td><a class="odsv-link" href="downloads/blende-rechts.stl" download aria-label="Blende rechts als STL laden">STL</a></td></tr><tr><td>Filterkasten</td><td>1</td><td>3</td><td>20&nbsp;%</td><td><a class="odsv-link" href="downloads/filterkasten.stl" download aria-label="Filterkasten als STL laden">STL</a></td></tr><tr><td>Schlauchstutzen</td><td>1</td><td>3</td><td>20&nbsp;%</td><td><a class="odsv-link" href="downloads/schlauchstutzen.stl" download aria-label="Schlauchstutzen als STL laden">STL</a></td></tr><tr><td>Filterdeckel</td><td>1</td><td>3</td><td>20&nbsp;%</td><td><a class="odsv-link" href="downloads/filterdeckel.stl" download aria-label="Filterdeckel als STL laden">STL</a></td></tr><tr><td>Schutzgitter innen</td><td>1</td><td>3</td><td>30&nbsp;%</td><td><a class="odsv-link" href="downloads/schutzgitter.stl" download aria-label="Schutzgitter innen als STL laden">STL</a></td></tr><tr><td>Halter für die Steckdosenleiste</td><td>2</td><td>4</td><td>40&nbsp;%</td><td><a class="odsv-link" href="downloads/leistenhalter.stl" download aria-label="Halter für die Steckdosenleiste als STL laden">STL</a></td></tr><tr><td>Spulenhalter</td><td>1</td><td>5</td><td>40&nbsp;%</td><td><a class="odsv-link" href="downloads/spulenhalter.stl" download aria-label="Spulenhalter als STL laden">STL</a></td></tr><tr><td>Filamentführung</td><td>1</td><td>4</td><td>40&nbsp;%</td><td><a class="odsv-link" href="downloads/filamentfuehrung.stl" download aria-label="Filamentführung als STL laden">STL</a></td></tr><tr><td>Scharnier an der Tür</td><td>2</td><td>8</td><td>60&nbsp;%</td><td><a class="odsv-link" href="downloads/scharnier-tuer.stl" download aria-label="Scharnier an der Tür als STL laden">STL</a></td></tr><tr><td>Türgriff</td><td>1</td><td>4</td><td>40&nbsp;%</td><td><a class="odsv-link" href="downloads/tuergriff.stl" download aria-label="Türgriff als STL laden">STL</a></td></tr></tbody></table></div>
+</section>
+
+<section class="odsv-container" id="bauen" aria-labelledby="h-bauen">
+  <header class="kopf"><h2 class="gross-titel" id="h-bauen">Schritt für Schritt.</h2><p class="odsv-sub">Neue Teile leuchten orange. Zieh am Modell, um es zu drehen.</p><p class="odsv-small" id="stand" role="status"></p></header>
+  <div class="bau">
+    <div class="bau-bild"><div class="buehne odsv-stage" id="bau3d" role="img" aria-label="3D-Ansicht des aktuellen Bauschritts"><p class="odsv-stage__loading" id="lade">3D-Modell lädt</p>
+      <div class="odsv-stage__controls"><button type="button" class="odsv-btn odsv-btn--ghost odsv-btn--sm" id="nochmal">Noch einmal zeigen</button></div></div></div>
+    <div class="bau-text">
+      <article class="schritt" id="schritt-1" data-schritt="0">
+        <p class="nummer">Schritt 1 von 30</p>
+        <h3 class="odsv-h2">Linken vorderen Pfosten stecken</h3>
+        <ul class="teile" aria-label="Teile für diesen Schritt"><li>1 × Ecke A</li><li>4 × Zylinderstifte 4 × 16</li><li>3 × Schienen 130 mm</li><li>1 × Ecke B</li></ul>
+        <ul class="saetze"><li>Stift in die Ecke drücken, dann abwechselnd Schiene und Stift, zuletzt die obere Ecke.</li><li>Es gibt zwei Sorten Ecken. Halte je vier gleiche getrennt und vergleiche die Lage der Stangenlöcher mit dem Bild.</li></ul>
+        <label class="fertig"><input type="checkbox" data-fertig="1"> Erledigt</label>
+      </article>
+      <article class="schritt" id="schritt-2" data-schritt="1">
+        <p class="nummer">Schritt 2 von 30</p>
+        <h3 class="odsv-h2">Linken hinteren Pfosten stecken</h3>
+        <ul class="teile" aria-label="Teile für diesen Schritt"><li>1 × Ecke B</li><li>4 × Zylinderstifte 4 × 16</li><li>3 × Schienen 130 mm</li><li>1 × Ecke A</li></ul>
+        <ul class="saetze"><li>Genauso wie der vordere, aber mit den Ecken in umgekehrter Lage.</li></ul>
+        <label class="fertig"><input type="checkbox" data-fertig="2"> Erledigt</label>
+      </article>
+      <article class="schritt" id="schritt-3" data-schritt="2">
+        <p class="nummer">Schritt 3 von 30</p>
+        <h3 class="odsv-h2">Linken Rahmen schließen</h3>
+        <ul class="teile" aria-label="Teile für diesen Schritt"><li>8 × Zylinderstifte 4 × 16</li><li>6 × Schienen 130 mm</li></ul>
+        <ul class="saetze"><li>Die Schienen für unten und oben an den vorderen Pfosten stecken.</li><li>Den hinteren Pfosten gleichmäßig aufschieben.</li></ul>
+        <label class="fertig"><input type="checkbox" data-fertig="3"> Erledigt</label>
+      </article>
+      <article class="schritt" id="schritt-4" data-schritt="3">
+        <p class="nummer">Schritt 4 von 30</p>
+        <h3 class="odsv-h2">Linken Rahmen verspannen</h3>
+        <ul class="teile" aria-label="Teile für diesen Schritt"><li>2 × Gewindestangen M4, 583 mm</li><li>6 × Muttern M4</li><li>2 × Gewindestangen M4, 594,5 mm</li><li>2 × Füße</li><li>2 × Verbindungsmuttern M4 × 12</li></ul>
+        <ul class="saetze"><li>Gewindestangen möglichst auf Länge bestellen. Beim Kürzen vorher eine Mutter aufdrehen und danach über den Schnitt abdrehen.</li><li>Stangen durchschieben und die Muttern in den Vertiefungen handfest anziehen, dann eine halbe Umdrehung mehr.</li><li>Bei zu viel Kraft kann der Kunststoff reißen.</li><li>Füße unten aufstecken. Ihre lange Verbindungsmutter nur 5 mm auf die Stange drehen, die untere Hälfte bleibt für die Bodenplatte frei.</li></ul>
+        <label class="fertig"><input type="checkbox" data-fertig="4"> Erledigt</label>
+      </article>
+      <article class="schritt" id="schritt-5" data-schritt="4">
+        <p class="nummer">Schritt 5 von 30</p>
+        <h3 class="odsv-h2">Linke Scheibe einsetzen</h3>
+        <ul class="teile" aria-label="Teile für diesen Schritt"><li>1 × Seitenscheibe</li><li>8 × Scheibenklammern</li><li>8 × Schrauben M3 × 10</li></ul>
+        <ul class="saetze"><li>Rahmen mit der Außenseite auf eine weiche Decke legen.</li><li>Schutzfolie von beiden Seiten abziehen, die Scheibe von innen einlegen.</li><li>Klammern nur so fest schrauben, dass nichts wackelt.</li></ul>
+        <label class="fertig"><input type="checkbox" data-fertig="5"> Erledigt</label>
+      </article>
+      <article class="schritt" id="schritt-6" data-schritt="5">
+        <p class="nummer">Schritt 6 von 30</p>
+        <h3 class="odsv-h2">Rechten Rahmen genauso stecken</h3>
+        <ul class="teile" aria-label="Teile für diesen Schritt"><li>2 × Ecken B</li><li>16 × Zylinderstifte 4 × 16</li><li>12 × Schienen 130 mm</li><li>2 × Ecken A</li></ul>
+        <ul class="saetze"><li>Pfosten und Schienen wie links, aber spiegelverkehrt.</li></ul>
+        <label class="fertig"><input type="checkbox" data-fertig="6"> Erledigt</label>
+      </article>
+      <article class="schritt" id="schritt-7" data-schritt="6">
+        <p class="nummer">Schritt 7 von 30</p>
+        <h3 class="odsv-h2">Rechten Rahmen verspannen</h3>
+        <ul class="teile" aria-label="Teile für diesen Schritt"><li>2 × Gewindestangen M4, 583 mm</li><li>6 × Muttern M4</li><li>2 × Gewindestangen M4, 594,5 mm</li><li>2 × Füße</li><li>2 × Verbindungsmuttern M4 × 12</li></ul>
+        <ul class="saetze"><li>Wie beim linken Rahmen: handfest und eine halbe Umdrehung mehr.</li></ul>
+        <label class="fertig"><input type="checkbox" data-fertig="7"> Erledigt</label>
+      </article>
+      <article class="schritt" id="schritt-8" data-schritt="7">
+        <p class="nummer">Schritt 8 von 30</p>
+        <h3 class="odsv-h2">Rechte Scheibe einsetzen</h3>
+        <ul class="teile" aria-label="Teile für diesen Schritt"><li>1 × Seitenscheibe</li><li>8 × Scheibenklammern</li><li>8 × Schrauben M3 × 10</li></ul>
+        <ul class="saetze"><li>Wieder auf die Decke legen und von innen klemmen.</li></ul>
+        <label class="fertig"><input type="checkbox" data-fertig="8"> Erledigt</label>
+      </article>
+      <article class="schritt" id="schritt-9" data-schritt="8">
+        <p class="nummer">Schritt 9 von 30</p>
+        <h3 class="odsv-h2">Lüfter mit Gittern anschrauben</h3>
+        <ul class="teile" aria-label="Teile für diesen Schritt"><li>1 × Filterkasten</li><li>2 × Fingerschutzgitter</li><li>4 × Schrauben M4 × 45</li><li>1 × Lüfter 120 mm</li><li>1 × Schlauchstutzen</li><li>4 × Sicherungsmuttern M4</li></ul>
+        <ul class="saetze"><li>Ein Drahtgitter kommt innen in den Filterkasten, das zweite zwischen Lüfter und Stutzen. Die Ringe zeigen beide vom Lüfter weg.</li><li>Die Rillen im Stutzen nehmen die Drähte auf. Nur Gitter mit höchstens 9 mm Lücke nehmen.</li><li>Vier lange Schrauben von innen durchstecken. Der Pfeil am Lüfter zeigt zum Schlauchstutzen.</li><li>Vor dem ersten Einschalten beide Gitter auf festen Sitz prüfen.</li></ul>
+        <label class="fertig"><input type="checkbox" data-fertig="9"> Erledigt</label>
+      </article>
+      <article class="schritt" id="schritt-10" data-schritt="9">
+        <p class="nummer">Schritt 10 von 30</p>
+        <h3 class="odsv-h2">Abluft an die Rückwand schrauben</h3>
+        <ul class="teile" aria-label="Teile für diesen Schritt"><li>1 × Rückwand</li><li>1 × Schutzgitter innen</li><li>4 × Schrauben M4 × 45</li><li>4 × Sicherungsmuttern M4</li></ul>
+        <ul class="saetze"><li>Der Filterkasten kommt außen auf die Rückwand, das Schutzgitter innen.</li><li>Die Öffnung des Filterfachs zeigt von hinten gesehen nach rechts.</li><li>Ist die Platte ungebohrt: Löcher nach der Zeichnung anzeichnen, 4,5 mm bohren, auch die vier für die Steckdosenleiste, den runden Durchlass mit der Stichsäge sägen.</li><li>Platte festspannen, Schutzbrille tragen und alle Kanten entgraten.</li></ul>
+        <label class="fertig"><input type="checkbox" data-fertig="10"> Erledigt</label>
+      </article>
+      <article class="schritt" id="schritt-11" data-schritt="10">
+        <p class="nummer">Schritt 11 von 30</p>
+        <h3 class="odsv-h2">Drei Blenden verbinden</h3>
+        <ul class="teile" aria-label="Teile für diesen Schritt"><li>1 × Blende mit Hygrometer-Loch</li><li>1 × Blende links</li><li>1 × Blende rechts</li><li>4 × Schrauben M3 × 12</li><li>4 × Muttern M3</li></ul>
+        <ul class="saetze"><li>Drei Blenden mit je zwei Schrauben M3 und Muttern verbinden.</li></ul>
+        <label class="fertig"><input type="checkbox" data-fertig="11"> Erledigt</label>
+      </article>
+      <article class="schritt" id="schritt-12" data-schritt="11">
+        <p class="nummer">Schritt 12 von 30</p>
+        <h3 class="odsv-h2">Tür vorbereiten</h3>
+        <ul class="teile" aria-label="Teile für diesen Schritt"><li>1 × Türscheibe</li><li>2 × Scharniere an der Tür</li><li>8 × Schrauben M3 × 16</li><li>8 × Sicherungsmuttern M3</li><li>1 × Türgriff</li><li>2 × Schrauben M4 × 10</li></ul>
+        <ul class="saetze"><li>Ist die Scheibe ungebohrt: Scharnierblätter und Griff nach der Zeichnung auflegen, Löcher anzeichnen und langsam bohren, 3,5 mm und 4,5 mm. Dabei Scheibe festspannen, Schutzbrille tragen, Kanten entgraten.</li><li>Beide Scharnierblätter, dann den Griff anschrauben.</li><li>Für den Griff Schrauben aus verzinktem Stahl nehmen. Edelstahl hält nicht am Magneten.</li></ul>
+        <label class="fertig"><input type="checkbox" data-fertig="12"> Erledigt</label>
+      </article>
+      <article class="schritt" id="schritt-13" data-schritt="12">
+        <p class="nummer">Schritt 13 von 30</p>
+        <h3 class="odsv-h2">Querschienen an die linke Seite stecken</h3>
+        <ul class="teile" aria-label="Teile für diesen Schritt"><li>12 × Zylinderstifte 4 × 16</li><li>8 × Schienen 150 mm</li></ul>
+        <ul class="saetze"><li>Linke Seite aufrecht stellen und von einer zweiten Person halten lassen.</li><li>An jede Ecke zwei Schienen mit Stiften stecken.</li></ul>
+        <label class="fertig"><input type="checkbox" data-fertig="13"> Erledigt</label>
+      </article>
+      <article class="schritt" id="schritt-14" data-schritt="13">
+        <p class="nummer">Schritt 14 von 30</p>
+        <h3 class="odsv-h2">Dach, Rückwand und Blenden einschieben</h3>
+        <ul class="teile" aria-label="Teile für diesen Schritt"><li>1 × Dachplatte</li></ul>
+        <ul class="saetze"><li>Alle drei von rechts hinter die Lippen schieben.</li><li>Zu zweit arbeiten: Eine Person stützt die Platten.</li></ul>
+        <label class="fertig"><input type="checkbox" data-fertig="14"> Erledigt</label>
+      </article>
+      <article class="schritt" id="schritt-15" data-schritt="14">
+        <p class="nummer">Schritt 15 von 30</p>
+        <h3 class="odsv-h2">Rechte Seite aufschieben</h3>
+        <ul class="teile" aria-label="Teile für diesen Schritt"><li>4 × Gewindestangen M4, 493 mm</li><li>8 × Muttern M4</li></ul>
+        <ul class="saetze"><li>Zu zweit alle vier Ecken gleichzeitig auf die Stifte schieben.</li><li>Danach vier Stangen durchstecken und verschrauben.</li></ul>
+        <label class="fertig"><input type="checkbox" data-fertig="15"> Erledigt</label>
+      </article>
+      <article class="schritt" id="schritt-16" data-schritt="15">
+        <p class="nummer">Schritt 16 von 30</p>
+        <h3 class="odsv-h2">Dach und Rückwand festklemmen</h3>
+        <ul class="teile" aria-label="Teile für diesen Schritt"><li>16 × Scheibenklammern</li><li>16 × Schrauben M3 × 10</li></ul>
+        <ul class="saetze"><li>Von innen je acht Klammern anschrauben.</li><li>Ein kurzer Schraubendreher hilft in den Ecken.</li></ul>
+        <label class="fertig"><input type="checkbox" data-fertig="16"> Erledigt</label>
+      </article>
+      <article class="schritt" id="schritt-17" data-schritt="16">
+        <p class="nummer">Schritt 17 von 30</p>
+        <h3 class="odsv-h2">Spulenhalter unters Dach schrauben</h3>
+        <ul class="teile" aria-label="Teile für diesen Schritt"><li>1 × Spulenhalter</li><li>6 × Schrauben M4 × 20</li><li>6 × Sicherungsmuttern M4</li><li>1 × Filamentführung</li></ul>
+        <ul class="saetze"><li>Zu zweit arbeiten: Eine Person hält außen die Schrauben, die andere zieht innen die Muttern an.</li><li>Der Dorn zeigt nach vorn zur Tür, der Trichter der Führung zur Spule.</li><li>Die Muttern am Halter mit dem Steckschlüssel durch die Schächte anziehen.</li><li>Halter liegend mit 5 Wänden und 40 % Füllung drucken, die Führung mit dem Flansch auf dem Druckbett.</li></ul>
+        <label class="fertig"><input type="checkbox" data-fertig="17"> Erledigt</label>
+      </article>
+      <article class="schritt" id="schritt-18" data-schritt="17">
+        <p class="nummer">Schritt 18 von 30</p>
+        <h3 class="odsv-h2">Steckdosenleiste hinten anbringen</h3>
+        <ul class="teile" aria-label="Teile für diesen Schritt"><li>2 × Halter für die Steckdosenleiste</li><li>4 × Schrauben M4 × 25</li><li>4 × Sicherungsmuttern M4</li><li>1 × Steckdosenleiste</li></ul>
+        <ul class="saetze"><li>Der Netzstecker der Leiste bleibt dabei ausgesteckt.</li><li>Rechten Halter anschrauben, sein Ende liegt am Eckpfosten. Von hinten gesehen ist das links.</li><li>Leiste mit dem Schalter voran einschieben, das Kabel durch die Öffnung im Halter führen.</li><li>Zweiten Halter aufschieben und festschrauben. Klappert die Leiste, etwas Schaumstoffband einlegen.</li><li>Zu zweit arbeiten: Eine Person hält innen die Schrauben, die andere außen die Muttern.</li></ul>
+        <label class="fertig"><input type="checkbox" data-fertig="18"> Erledigt</label>
+      </article>
+      <article class="schritt" id="schritt-19" data-schritt="18">
+        <p class="nummer">Schritt 19 von 30</p>
+        <h3 class="odsv-h2">Blenden festklemmen</h3>
+        <ul class="teile" aria-label="Teile für diesen Schritt"><li>2 × Blendenklammern</li><li>4 × Schrauben M3 × 10</li><li>2 × Scheibenklammern</li></ul>
+        <ul class="saetze"><li>Zwei breite Klammern oben, zwei schmale an den Pfosten.</li></ul>
+        <label class="fertig"><input type="checkbox" data-fertig="19"> Erledigt</label>
+      </article>
+      <article class="schritt" id="schritt-20" data-schritt="19">
+        <p class="nummer">Schritt 20 von 30</p>
+        <h3 class="odsv-h2">Scharniere anschrauben</h3>
+        <ul class="teile" aria-label="Teile für diesen Schritt"><li>2 × Scharniere am Rahmen</li><li>2 × Schrauben M3 × 10</li></ul>
+        <ul class="saetze"><li>Scharniere links um die Pfostenlippe haken.</li><li>Je eine Schraube von innen.</li></ul>
+        <label class="fertig"><input type="checkbox" data-fertig="20"> Erledigt</label>
+      </article>
+      <article class="schritt" id="schritt-21" data-schritt="20">
+        <p class="nummer">Schritt 21 von 30</p>
+        <h3 class="odsv-h2">Magnete im Türanschlag einschließen</h3>
+        <ul class="teile" aria-label="Teile für diesen Schritt"><li>1 × Türanschlag</li><li>2 × Magnete 10 × 3 mm</li><li>1 × Magnetdeckel</li><li>2 × Schrauben M3 × 10</li></ul>
+        <ul class="saetze"><li>Magnete von hinten bis zum Grund in die Mulden drücken. Kleber ist nicht nötig.</li><li>Deckel aufsetzen, die Zapfen zeigen in die Mulden, und mit zwei Schrauben festziehen.</li><li>Der Deckel soll die Magnete auch bei Stößen festhalten. Fehlt er oder ist er gerissen, die Tür nicht weiter benutzen.</li><li>Lose Magnete von Kindern fernhalten: Verschluckt sind sie lebensgefährlich.</li></ul>
+        <label class="fertig"><input type="checkbox" data-fertig="21"> Erledigt</label>
+      </article>
+      <article class="schritt" id="schritt-22" data-schritt="21">
+        <p class="nummer">Schritt 22 von 30</p>
+        <h3 class="odsv-h2">Türanschlag anschrauben</h3>
+        <ul class="teile" aria-label="Teile für diesen Schritt"><li>1 × Schraube M3 × 10</li></ul>
+        <ul class="saetze"><li>Von vorn am rechten Pfosten ansetzen und mit einer Schraube sichern.</li><li>Die Magnete zeigen zur Tür und sollen sie zuhalten.</li></ul>
+        <label class="fertig"><input type="checkbox" data-fertig="22"> Erledigt</label>
+      </article>
+      <article class="schritt" id="schritt-23" data-schritt="22">
+        <p class="nummer">Schritt 23 von 30</p>
+        <h3 class="odsv-h2">Filter einlegen</h3>
+        <ul class="teile" aria-label="Teile für diesen Schritt"><li>2 × Aktivkohlematten</li><li>1 × Filterdeckel</li><li>2 × Schrauben M3 × 12</li></ul>
+        <ul class="saetze"><li>Beide Matten seitlich einschieben, Deckel aufsetzen und verschrauben.</li><li>Zum Wechseln zuerst den Lüfter ausstecken und auslaufen lassen, dann die zwei Deckelschrauben lösen.</li></ul>
+        <label class="fertig"><input type="checkbox" data-fertig="23"> Erledigt</label>
+      </article>
+      <article class="schritt" id="schritt-24" data-schritt="23">
+        <p class="nummer">Schritt 24 von 30</p>
+        <h3 class="odsv-h2">Bodenplatte anschrauben</h3>
+        <ul class="teile" aria-label="Teile für diesen Schritt"><li>1 × Bodenplatte</li><li>4 × Senkschrauben M4 × 10</li></ul>
+        <ul class="saetze"><li>Das Gehäuse zu zweit auf eine weiche Decke auf die linke Seite legen.</li><li>Platte an die Füße halten, der breite Überstand zeigt nach vorn zur Tür.</li><li>Vier Senkschrauben M4 x 10 handfest in die langen Muttern drehen, bis die Köpfe bündig sitzen. Längere stoßen an die Gewindestange. Zu viel Kraft kann die Füße beschädigen.</li><li>Gebohrt, gesenkt und entgratet bestellen. Wer selbst bohrt: Platte festspannen, Schutzbrille tragen, alle Kanten und Löcher entgraten.</li></ul>
+        <label class="fertig"><input type="checkbox" data-fertig="24"> Erledigt</label>
+      </article>
+      <article class="schritt" id="schritt-25" data-schritt="24">
+        <p class="nummer">Schritt 25 von 30</p>
+        <h3 class="odsv-h2">Aufstellen und Drucker hineinstellen</h3>
+        <ul class="teile" aria-label="Teile für diesen Schritt"><li>1 × Drucker</li><li>1 × Druckbett</li></ul>
+        <ul class="saetze"><li>Zu zweit unter der Bodenplatte anfassen und aufrecht hinstellen, nie an Scheiben oder Leiste tragen.</li><li>Die Platte muss ganz auf dem Tisch liegen, am besten auf einer Antirutschmatte.</li><li>Die Tür kommt erst danach. Den ausgeschalteten Drucker über den unteren Rahmen heben und mittig auf die Platte stellen.</li><li>Netzkabel locker durch den Spalt unter dem Rahmen nach hinten zur Leiste führen. Es darf nirgends klemmen oder an der Metallkante scheuern.</li><li>Runde die Plattenkante dort vorher mit der Feile. Ein beschädigtes Kabel sofort ersetzen.</li><li>Zum Umstellen den Drucker wieder herausnehmen.</li></ul>
+        <label class="fertig"><input type="checkbox" data-fertig="25"> Erledigt</label>
+      </article>
+      <article class="schritt" id="schritt-26" data-schritt="25">
+        <p class="nummer">Schritt 26 von 30</p>
+        <h3 class="odsv-h2">Spule einhängen</h3>
+        <ul class="teile" aria-label="Teile für diesen Schritt"><li>1 × Filamentspule</li></ul>
+        <ul class="saetze"><li>Drucker ausschalten und den Druckkopf nach unten fahren lassen.</li><li>Die Spule vor dem Drucker hineinheben, hinter der oberen Blende anheben und nach hinten auf den Dorn schieben. Später geht das genauso durch die offene Tür.</li><li>Hinter dem Bund etwa 5 mm absenken. Das Filament läuft oben von der Spule nach rechts in den Trichter.</li><li>PTFE-Schlauch bis zum Anschlag in die Führung stecken und das andere Ende am Druckkopf einstecken.</li><li>Den Kopf von Hand in alle Ecken und nach oben schieben: Der Schlauch darf nicht knicken, spannen oder hängen bleiben. Sonst die Länge ändern. Ganz oben wird der Bogen eng, hohe Drucke daher erst beobachten.</li></ul>
+        <label class="fertig"><input type="checkbox" data-fertig="26"> Erledigt</label>
+      </article>
+      <article class="schritt" id="schritt-27" data-schritt="26">
+        <p class="nummer">Schritt 27 von 30</p>
+        <h3 class="odsv-h2">Tür einhängen</h3>
+        <ul class="teile" aria-label="Teile für diesen Schritt"><li>2 × Schrauben M4 × 60</li><li>2 × Sicherungsmuttern M4</li></ul>
+        <ul class="saetze"><li>Tür von vorn ansetzen, bis die Ösen übereinander liegen.</li><li>Beide langen Schrauben von oben durchstecken.</li><li>Sicherungsmuttern unten nur so weit aufdrehen, dass die Tür leicht schwenkt. Der Nylonring hält sie dort fest.</li><li>Die Bodenplatte hält das Gehäuse unten. Trotzdem nicht auf die offene Tür stützen oder Kinder daran ziehen lassen.</li></ul>
+        <label class="fertig"><input type="checkbox" data-fertig="27"> Erledigt</label>
+      </article>
+      <article class="schritt" id="schritt-28" data-schritt="27">
+        <p class="nummer">Schritt 28 von 30</p>
+        <h3 class="odsv-h2">Hygrometer einsetzen</h3>
+        <ul class="teile" aria-label="Teile für diesen Schritt"><li>1 × Thermo-Hygrometer</li></ul>
+        <ul class="saetze"><li>Von vorn in die mittlere Blende drücken.</li><li>Sitzt es locker, mit etwas Klebeband umwickeln.</li><li>Zum Abnehmen der Tür später die Muttern unten lösen, Tür festhalten und die langen Schrauben nach oben herausziehen.</li></ul>
+        <label class="fertig"><input type="checkbox" data-fertig="28"> Erledigt</label>
+      </article>
+      <article class="schritt" id="schritt-29" data-schritt="28">
+        <p class="nummer">Schritt 29 von 30</p>
+        <h3 class="odsv-h2">Kappen eindrücken</h3>
+        <ul class="teile" aria-label="Teile für diesen Schritt"><li>20 × Abdeckkappen</li></ul>
+        <ul class="saetze"><li>Vorher alle Muttern noch einmal prüfen.</li><li>Mit einem Schlitzschraubendreher lassen sich die Kappen wieder heraushebeln.</li></ul>
+        <label class="fertig"><input type="checkbox" data-fertig="29"> Erledigt</label>
+      </article>
+      <article class="schritt" id="schritt-30" data-schritt="29">
+        <p class="nummer">Schritt 30 von 30</p>
+        <h3 class="odsv-h2">Schlauch anschließen und Probelauf machen</h3>
+        
+        <ul class="saetze"><li>Schlauch mit der Schelle am Stutzen befestigen und nach draußen führen.</li><li>Lüfter nur mit angeschlossenem Schlauch einschalten und nie hineingreifen.</li><li>Drucker und Lüfter an die Leiste hinten stecken, sonst nichts mit hoher Leistung. Die Leiste direkt an eine Wandsteckdose anschließen.</li><li>Hinten etwa 15 cm und rechts eine Handbreit Platz lassen, damit Stecker, Schlauch und Schalter frei bleiben.</li><li>Bei Rauch dort von der Seite ausschalten und die Tür zulassen. Ist der Schalter nicht gefahrlos erreichbar, den Netzstecker an der Wand ziehen oder die Sicherung ausschalten.</li><li>Mit Kamin oder Gastherme in der Wohnung vorher den Schornsteinfeger fragen.</li><li>Vor dem Einschalten das Bett von Hand ganz nach vorn und hinten schieben. Es darf nirgends anstoßen.</li><li>Beim ersten Druck dabeibleiben und den Lüfter laufen lassen. Steigt die Temperatur am Hygrometer über 30 °C, die Tür öffnen.</li><li>Spalt unten und Schlitze vorn immer frei lassen. Rauchmelder im Raum anbringen, nie unbeaufsichtigt drucken.</li></ul>
+        <label class="fertig"><input type="checkbox" data-fertig="30"> Erledigt</label>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="odsv-footer">
+  <div class="odsv-container"><div class="odsv-footer__grid"><p>Stand 29.12.2026. Maße und Stückzahlen aus dem 3D-Modell, Kosten aus Suchergebnissen und Schätzungen. Privates Projekt, keine Verbindung zu Bambu Lab. <a class="odsv-link" href="https://github.com/diren89/gehausekonzept-bambu-lab-a1-mini">Quelldateien auf GitHub</a></p><span class="odsv-wordmark">Gehäuse A1 mini</span></div></div>
+</footer>
+<script type="module" src="anleitung.js"></script>
+</body>
+</html>

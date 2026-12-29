@@ -399,9 +399,13 @@ async function start3d() {
 const DXF = $$('[data-datei]').map(e => e.dataset.datei);
 const melden = t => { $('#meldung').textContent = t; };
 const speicher = window.claude?.use ? window.claude.use('downloads').catch(() => null) : Promise.resolve(null);
-speicher.then(d => { if (!d) { $('#paket').hidden = true; $('#paket-text').textContent = 'In dieser Ansicht lassen sich keine Dateien speichern. „DXF kopieren“ legt den Dateitext in die Zwischenablage, zum Einfügen in eine leere .dxf-Datei.'; $$('[data-svg]').forEach(b => { b.hidden = true; }); } });
+speicher.then(d => { if (!d) $$('[data-dxf]').forEach(b => { b.textContent = 'DXF laden'; b.setAttribute('aria-label', b.getAttribute('aria-label').replace(/^DXF-Text der (.*) kopieren$/, '$1 als DXF laden')); }); });
 async function sichern(filename, data) {
-  const d = await speicher; if (!d) return;
+  const d = await speicher;
+  if (!d) {                                             // außerhalb von Claude: Download des Browsers
+    const a = document.createElement('a'); a.href = URL.createObjectURL(data instanceof Blob ? data : new Blob([data])); a.download = filename; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 20000); melden(`${filename} wird geladen.`); return;
+  }
   try { await d.save({ filename, data }); melden(`${filename} wurde gespeichert.`); }
   catch (e) { melden(e.code === 'declined' ? 'Download abgebrochen.' : e.code === 'rate_limited' ? 'Es ist noch eine Abfrage offen. Versuch es gleich noch einmal.' : e.code === 'host_unavailable' ? 'Diese App kann nicht speichern. Öffne die Seite im Browser.' : 'Das Speichern hat nicht geklappt. Nutze „DXF kopieren“.'); }
 }
@@ -437,7 +441,7 @@ $$('[data-datei]').forEach(k => {
   const b = k.querySelector('[data-dxf]'); let text = null;
   const vor = () => { text ||= holen(`daten/${f}.dxf.txt`).then(x => new TextDecoder().decode(x)); return text; };
   b.addEventListener('pointerenter', () => { vor().catch(() => { text = null; }); });
-  b.onclick = async () => { try { await navigator.clipboard.writeText(await vor()); b.textContent = 'Kopiert'; melden(`DXF-Text von ${f} ist in der Zwischenablage.`); } catch { b.textContent = 'Nicht kopiert'; melden('Kopieren wurde vom Browser blockiert. Versuch es noch einmal.'); } setTimeout(() => { b.textContent = 'DXF kopieren'; }, 1800); };
+  b.onclick = async () => { if (!await speicher) { try { await sichern(f + '.dxf', await vor()); } catch { melden('Die Datei konnte nicht geladen werden. Lade die Seite neu.'); } return; } try { await navigator.clipboard.writeText(await vor()); b.textContent = 'Kopiert'; melden(`DXF-Text von ${f} ist in der Zwischenablage.`); } catch { b.textContent = 'Nicht kopiert'; melden('Kopieren wurde vom Browser blockiert. Versuch es noch einmal.'); } setTimeout(() => { b.textContent = 'DXF kopieren'; }, 1800); };
 });
 
 leitsatz(); start3d();

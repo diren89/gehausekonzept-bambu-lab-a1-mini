@@ -73,3 +73,43 @@ html { scroll-padding-top: 96px; scroll-behavior: smooth; }
 .odsv-topbar .odsv-nav__link { color: var(--odsv-color-text-primary); }
 p { text-wrap: pretty; }
 .odsv-facts dt { font-size: var(--odsv-font-size-13); }
+
+.ladeliste { list-style: none; margin: 0; padding: 0; }
+.ladeliste li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--odsv-space-4) var(--odsv-space-8); padding-block: var(--odsv-space-6); border-top: var(--odsv-border-width-hairline) solid var(--odsv-color-border-strong); }
+.ladeliste li > div { flex: 1 1 18em; }
+.ladeliste p { margin: var(--odsv-space-2) 0 0; max-width: 34em; font-size: var(--odsv-font-size-17); color: var(--odsv-color-text-secondary); }
+
+/* Bauanleitung */
+.anfang { padding-top: clamp(64px, 14vh, 160px); }
+.vorher, .listen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--odsv-space-10); align-items: start; }
+.breit-spalte { grid-column: 1 / -1; }
+.saetze { list-style: disc; margin: var(--odsv-space-3) 0 0; padding-left: 1.2em; display: grid; gap: var(--odsv-space-2); font-size: var(--odsv-font-size-17); line-height: 1.5; color: var(--odsv-color-text-body); }
+.abstand { margin-top: var(--odsv-space-10); }
+.knopfzeile { align-items: center; margin-block: var(--odsv-space-4) var(--odsv-space-6); }
+.druckplatten { list-style: none; margin: 0 0 var(--odsv-space-6); padding: 0; }
+.platte-link { display: grid; grid-template-columns: 6em minmax(0, 1fr) auto; gap: var(--odsv-space-4); align-items: baseline; padding-block: var(--odsv-space-4); border-top: var(--odsv-border-width-hairline) solid var(--odsv-color-border-strong); color: var(--odsv-color-text-primary); text-decoration: none; }
+.platte-link span { color: var(--odsv-color-text-secondary); }
+.platte-link em { font-style: normal; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.bau { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--odsv-space-10); }
+.bau-bild .buehne { position: sticky; top: 88px; height: calc(100vh - 112px); min-height: 380px; background: var(--odsv-color-surface-3); cursor: grab; }
+.bau canvas { touch-action: pan-y; }
+.schritt { min-height: 72vh; display: flex; flex-direction: column; justify-content: center; gap: var(--odsv-space-4); padding-block: var(--odsv-space-8); scroll-margin-top: 40px; }
+.schritt h3, .schritt p { margin: 0; }
+.schritt h3 { font-size: clamp(1.75rem, 3.2vw, 2.75rem); line-height: 1.08; text-wrap: balance; }
+.schritt .saetze { margin: 0; }
+.nummer { font-size: var(--odsv-font-size-15); color: var(--odsv-color-text-secondary); font-variant-numeric: tabular-nums; }
+.teile { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; color: var(--odsv-color-text-secondary); }
+.fertig { display: inline-flex; align-items: center; gap: var(--odsv-space-3); min-height: 44px; align-self: flex-start; cursor: pointer; font-weight: var(--odsv-font-weight-semibold); }
+.fertig input { width: 22px; height: 22px; accent-color: var(--odsv-color-text-primary); }
+@media (max-width: 899px) {
+  .vorher, .listen, .bau { grid-template-columns: minmax(0, 1fr); }
+  .bau { display: block; }
+  .bau-bild { position: sticky; top: 0; z-index: 1; padding-block: 84px var(--odsv-space-3); background: var(--odsv-color-bg-base); }
+  .bau-bild .buehne { position: relative; top: 0; height: 40vh; min-height: 240px; }
+  .schritt { min-height: 46vh; justify-content: flex-start; scroll-margin-top: calc(40vh + 90px); }
+  .platte-link { grid-template-columns: minmax(0, 1fr) auto; }
+  .platte-link span { grid-row: 2; grid-column: 1 / -1; }
+}
+.listen .odsv-table-wrap, #drucken > .odsv-table-wrap { margin-top: var(--odsv-space-4); }
+.listen .odsv-table-wrap + p { margin-top: var(--odsv-space-4); }
+@media (max-width: 899px) { .breit-spalte .odsv-table td { white-space: nowrap; } }

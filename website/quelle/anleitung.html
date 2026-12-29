@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Bauanleitung, Gehäuse für den A1 mini</title>
+<meta name="description" content="Bauanleitung in 30 Schritten mit 3D-Ansicht, Einkaufsliste und Druckdateien für das Gehäuse zum Bambu Lab A1 mini.">
+<link rel="stylesheet" href="odsv/tokens.css">
+<link rel="stylesheet" href="odsv/odsv.css">
+<link rel="stylesheet" href="seite.css">
+<script src="odsv/odsv.js"></script>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head>
+<body>
+<!--ODSV-SPRITE-->{{SPRITE}}<!--/ODSV-SPRITE-->
+<a class="odsv-skip" href="#inhalt">Zum Inhalt</a>
+
+<header class="odsv-topbar">
+  <div class="odsv-topbar__inner">
+    <a class="odsv-brand" href="index.html"><span class="odsv-brand__name">Gehäuse A1 mini</span></a>
+    <nav aria-label="Hauptnavigation" class="odsv-topbar__nav" id="nav">
+      <ul class="odsv-nav">
+        <li><a class="odsv-nav__link" href="#vorher">Vorbereiten</a></li>
+        <li><a class="odsv-nav__link" href="#einkaufen">Einkaufen</a></li>
+        <li><a class="odsv-nav__link" href="#drucken">Drucken</a></li>
+        <li><a class="odsv-nav__link" href="#bauen">Bauen</a></li>
+      </ul>
+    </nav>
+    <div class="odsv-topbar__actions">
+      <button type="button" class="odsv-icon-btn odsv-theme-toggle" data-odsv-theme-toggle aria-pressed="false" aria-label="Helles Theme aktivieren"><svg class="odsv-icon odsv-theme-toggle__sun" aria-hidden="true"><use href="#odsv-icon-sun"/></svg><svg class="odsv-icon odsv-theme-toggle__moon" aria-hidden="true"><use href="#odsv-icon-moon"/></svg></button>
+      <button aria-controls="nav" aria-expanded="false" aria-label="Menü" class="odsv-icon-btn odsv-topbar__toggle" data-odsv-nav-toggle type="button"><svg aria-hidden="true" class="odsv-icon"><use href="#odsv-icon-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="inhalt">
+<section class="odsv-container odsv-center kopf anfang">
+  <h1 class="gigant">Bau es selbst.</h1>
+  <p class="odsv-sub">In 30 Schritten vom ersten Druckteil zum fertigen Gehäuse.</p>
+  <div class="odsv-cluster odsv-cluster--center"><a class="odsv-btn odsv-btn--primary" href="#bauen">Zu den Bauschritten</a><a class="odsv-btn odsv-btn--ghost" href="#drucken">Druckdateien</a></div>
+</section>
+
+<section class="odsv-container odsv-stack">
+  <div class="odsv-callout odsv-callout--danger" role="note">
+    <p class="odsv-callout__head"><svg aria-hidden="true" class="odsv-icon"><use href="#odsv-icon-error"/></svg><span class="odsv-callout__label">Zuerst lesen</span></p>
+    <p class="odsv-callout__title">Noch nicht gebaut, nicht zertifiziert</p>
+    <p class="odsv-callout__text">Das Gehäuse ist ein Entwurf vom Rechner. PETG ist brennbar, und das Gehäuse schaltet bei Überhitzung nicht selbst ab. Lass den Entwurf vor der Benutzung von einer Fachperson prüfen, häng einen Rauchmelder auf und druck nur unter Aufsicht.</p>
+  </div>
+  <div class="odsv-callout odsv-callout--warning" role="note">
+    <p class="odsv-callout__head"><svg aria-hidden="true" class="odsv-icon"><use href="#odsv-icon-warning"/></svg><span class="odsv-callout__label">Tür und Kippen</span></p>
+    <p class="odsv-callout__title">Nicht auf die offene Tür stützen</p>
+    <p class="odsv-callout__text">Ohne Drucker kippt das Gehäuse rechnerisch ab etwa 15&nbsp;kg am Griff der offenen Tür, mit Drucker ab etwa 21&nbsp;kg.</p>
+  </div>
+</section>
+
+<section class="odsv-container" id="vorher" aria-labelledby="h-vorher">
+  <header class="kopf"><h2 class="gross-titel" id="h-vorher">Erst messen.</h2><p class="odsv-sub">Zwei Dinge, bevor du Platten bestellst und den Drucker startest.</p></header>
+  <div class="vorher">{{VORHER}}</div>
+</section>
+
+<section class="odsv-container" id="einkaufen" aria-labelledby="h-einkaufen">
+  <header class="kopf"><h2 class="gross-titel" id="h-einkaufen">Alles auf einer Liste.</h2><p class="odsv-sub">Dazu etwa 3,5&nbsp;kg schwarzes PETG. Mit Reserve reichen vier Spulen zu 1&nbsp;kg.</p></header>
+  <div class="listen">
+    <div class="breit-spalte"><h3 class="odsv-h3">Platten nach Maß</h3>{{PLATTEN}}
+    <p><a class="odsv-link" href="downloads/schnittdateien.zip" download>Schnittdateien als ZIP laden</a></p></div>
+    <div><h3 class="odsv-h3">Schrauben und Normteile</h3>{{NORMTEILE}}</div>
+    <div><h3 class="odsv-h3">Kaufteile</h3>{{KAUFTEILE}}<h3 class="odsv-h3 abstand">Werkzeug</h3><ul class="saetze">{{WERKZEUG}}</ul></div>
+  </div>
+</section>
+
+<section class="odsv-container" id="drucken" aria-labelledby="h-drucken">
+  <header class="kopf"><h2 class="gross-titel" id="h-drucken">14 Platten. Fertig sortiert.</h2><p class="odsv-sub">Für das Druckbett des A1&nbsp;mini angeordnet, Wände und Füllung sind eingestellt.</p></header>
+  <div class="odsv-cluster knopfzeile">
+    <a class="odsv-btn odsv-btn--primary" href="downloads/druckplatten-a1-mini-3mf.zip" download><svg class="odsv-icon" aria-hidden="true"><use href="#odsv-icon-download"/></svg>Alle Platten laden</a>
+    <span class="odsv-small">3MF für Bambu Studio, {{MB3MF}}</span>
+  </div>
+  <ol class="druckplatten">
+{{DRUCKPLATTEN}}  </ol>
+  <p class="odsv-body">Prüfe im Slicer Druckerprofil, PETG-Profil und Stützen, bevor du druckst.</p>
+  <h3 class="odsv-h3 abstand">Einzelteile und CAD-Modell</h3>
+  <div class="odsv-cluster knopfzeile">
+    <a class="odsv-btn odsv-btn--secondary" href="downloads/einzelteile-stl.zip" download>Alle STL laden</a><span class="odsv-small">{{MBSTL}}</span>
+    <a class="odsv-btn odsv-btn--secondary" href="downloads/gehaeuse-a1-mini.step" download>STEP-Modell laden</a><span class="odsv-small">ganze Baugruppe, {{MBSTEP}}</span>
+  </div>
+  {{STL}}
+</section>
+
+<section class="odsv-container" id="bauen" aria-labelledby="h-bauen">
+  <header class="kopf"><h2 class="gross-titel" id="h-bauen">Schritt für Schritt.</h2><p class="odsv-sub">Neue Teile leuchten orange. Zieh am Modell, um es zu drehen.</p><p class="odsv-small" id="stand" role="status"></p></header>
+  <div class="bau">
+    <div class="bau-bild"><div class="buehne odsv-stage" id="bau3d" role="img" aria-label="3D-Ansicht des aktuellen Bauschritts"><p class="odsv-stage__loading" id="lade">3D-Modell lädt</p>
+      <div class="odsv-stage__controls"><button type="button" class="odsv-btn odsv-btn--ghost odsv-btn--sm" id="nochmal">Noch einmal zeigen</button></div></div></div>
+    <div class="bau-text">
+{{SCHRITTE}}    </div>
+  </div>
+</section>
+</main>
+
+<footer class="odsv-footer">
+  <div class="odsv-container"><div class="odsv-footer__grid"><p>Stand 29.12.2026. Maße und Stückzahlen aus dem 3D-Modell, Kosten aus Suchergebnissen und Schätzungen. Privates Projekt, keine Verbindung zu Bambu Lab. <a class="odsv-link" href="https://github.com/diren89/gehausekonzept-bambu-lab-a1-mini">Quelldateien auf GitHub</a></p><span class="odsv-wordmark">Gehäuse A1 mini</span></div></div>
+</footer>
+<script type="module" src="anleitung.js"></script>
+</body>
+</html>

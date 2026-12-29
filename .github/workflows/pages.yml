@@ -1,0 +1,30 @@
+# Baut die Website und stellt sie auf GitHub Pages bereit.
+# Einmalig nötig: Settings > Pages > Source: GitHub Actions
+name: Website
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+jobs:
+  website:
+    # Läuft erst, wenn Pages eingeschaltet ist
+    if: github.event.repository.has_pages
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 website/quelle/site_build.py && python3 website/quelle/anleitung_build.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: website/web
+      - id: deploy
+        uses: actions/deploy-pages@v4
